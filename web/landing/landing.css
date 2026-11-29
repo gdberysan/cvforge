@@ -721,7 +721,6 @@ footer a { color: var(--ink-faint); display: inline-flex; align-items: center; m
   border: 1px solid var(--rule); background: var(--paper); aspect-ratio: 16 / 9;
 }
 .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.film-note { margin: var(--sp-12) 0 0; font: 400 var(--fs-small)/1.45 var(--display); color: var(--ink-faint); }
 /* Bottom left: the one corner no scene of the film uses. */
 .film-toggle {
   position: absolute; left: var(--sp-12); bottom: var(--sp-12);
