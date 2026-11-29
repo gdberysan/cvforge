@@ -70,14 +70,25 @@
         <button type="button" data-i="2" aria-pressed="false"><b>Performance</b><span>Ruta Norte</span></button>
       </fieldset>
       <div class="answer" id="answer" aria-live="polite"></div>
-      <p class="caption">This is Lucas, a made-up example looking for marketing work in Mexico City. Open the third one: sometimes the answer is no.</p>
+      <p class="caption">Lucas is looking for marketing work in Mexico City. Open the third one: sometimes the answer is no.</p>
     </section>
   </div>
+
+  <section class="film" aria-label="Rumbo in 33 seconds">
+    <div class="film-frame">
+      <video id="film" muted loop playsinline preload="none" width="1280" height="720" poster="/video/rumbo-film-poster.jpg" data-phone-src="/video/rumbo-film-4x5.mp4" data-phone-poster="/video/rumbo-film-4x5-poster.jpg" aria-label="Silent video, 33 seconds, in Spanish: Rumbo tells you whether a job is worth applying for and when it isn’t, writes the CV for that job without inventing anything (every figure comes from something you did) and prepares you for the interview." src="/video/rumbo-film-720p.mp4"></video>
+      <button type="button" class="film-toggle" id="film-toggle" aria-label="Pause the video" aria-pressed="false" hidden>
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>
+      </button>
+    </div>
+    <p class="film-note">Shown in Spanish, Rumbo’s first language. The app itself works in English too.</p>
+  </section>
 
   <section class="how" aria-labelledby="h-how">
     <p class="kicker">How it works</p>
     <h2 id="h-how" class="how-h">Three steps, in this order.</h2>
-    <p class="how-sub">With Lucas, the same made-up example as above.</p>
+    <p class="how-sub">With Lucas, from the example above.</p>
     <ol class="how-steps">
       <li class="how-step">
         <div class="how-text">
@@ -138,7 +149,7 @@
           <p class="cv-contact"><span>Mexico City</span> · <span>lucas.lara@example.com</span> · <span>linkedin.com/in/lucaslara-demo</span></p>
         </header>
         <p class="cv-section">Experience</p>
-        <div class="cv-job"><b>Digital Marketing Coordinator · Farmacias del Valle</b><span>2021 – 2025</span></div>
+        <div class="cv-job"><b>Digital Marketing Coordinator · <i class="cv-co">Farmacias del Valle</i></b><span>2021 – 2025</span></div>
         <ul class="cv-bullets">
           <li>Ran <mark>Meta Ads</mark> and <mark>Google Ads</mark> campaigns for the online store on a monthly budget of $450k MXN; combined ROAS rose from 2.1 to 3.4 in six months after restructuring by category, with purchase conversions imported from <mark>GA4</mark>.<span class="cv-cite">From: your experience at Farmacias del Valle</span></li>
           <li>Designed the loyalty program’s repurchase flows in HubSpot (<mark>CRM</mark>), lifting the 60-day repurchase rate from 18% to 27% in the chronic-conditions segment.<span class="cv-cite">From: your experience at Farmacias del Valle</span></li>
@@ -218,7 +229,7 @@
       <div>
         <p class="price" aria-hidden="true">$3–6<span class="price-unit">USD</span></p>
         <h2 id="h-costs" class="price-label"><span class="vh">3 to 6 dollars. </span>A whole job search, in AI.</h2>
-        <p class="price-note">Rumbo charges nothing: no subscription, no premium plan. You only pay for the AI you use, straight to the company that makes it.</p>
+        <p class="price-note">25 to 40 postings analysed and 4 to 8 CVs, at the measured costs in the table. Rumbo charges nothing: no subscription, no premium plan.</p>
       </div>
       <div>
         <table class="costs">
@@ -307,7 +318,7 @@ function card(a) {
     </div>
     <p class="advice">${a.advice}</p>
     <div class="bar" aria-hidden="true">${[...bars].map(c => `<i class="${c}"></i>`).join('')}</div>
-    <p class="counts">${parts.map(x => `<span>${x}</span>`).join(' · ')}</p>
+    <p class="counts">${parts.map((x, i) => `<span>${i ? '· ' : ''}${x}</span>`).join(' ')}</p>
     <div class="met"><b>What you already meet</b><ul>${a.met.map(x => `<li>${x}</li>`).join('')}${a.more ? `<li class="more">+${a.more} more</li>` : ''}</ul></div>
     ${a.whys ? `<div class="missing gaps why"><b>Why you meet them, two examples</b><ul>${a.whys.map(([n, w]) => `<li><strong>${n}</strong><span>${w}</span></li>`).join('')}</ul></div>` : ''}
     ${a.gaps ? `<div class="missing gaps"><b>${a.m ? 'What you’re missing, and why' : 'What you half meet, and why'}</b><ul>${a.gaps.map(([n, w]) => `<li><strong>${n}</strong><span>${w}</span></li>`).join('')}</ul></div>` : a.missing ? `<div class="missing"><b>${a.m ? 'What you’re missing' : 'What you half meet'}</b><span>${a.missing}</span></div>` : ''}`;
@@ -399,6 +410,39 @@ for (const a of document.querySelectorAll('a[href^="/app/"]')) a.addEventListene
   // biome-ignore lint/suspicious/noDocumentCookie: one non-secret preference the app reads on its first request, before any script; Cookie Store is not in every browser this page serves
   document.cookie = `cvforge_locale=${document.documentElement.lang}; path=/; max-age=31536000; samesite=lax`;
 });
+// The film plays only while on screen (a phone downloads it only when it
+// gets there), and never on its own for someone who asked for less motion.
+{
+  const film = document.getElementById('film');
+  const toggle = document.getElementById('film-toggle');
+  // A phone gets the 4:5 cut, made for it: its text is readable there. The
+  // tag keeps the 16:9 one (desktop, and the page's search data).
+  if (matchMedia('(max-width: 640px)').matches) {
+    film.poster = film.dataset.phonePoster;
+    film.src = film.dataset.phoneSrc;
+  }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let paused = still;
+  const show = () => {
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.setAttribute('aria-label', paused ? 'Play the video' : 'Pause the video');
+    toggle.classList.toggle('is-paused', paused);
+  };
+  let inView = false;
+  // A browser may refuse to start it (power or data saving, some in-app
+  // browsers): then it offers play, so one tap starts it.
+  const sync = () => {
+    if (!paused && inView) film.play().catch(() => { paused = true; show(); });
+    else film.pause();
+  };
+  toggle.hidden = false;
+  show();
+  toggle.addEventListener('click', () => { paused = !paused; show(); sync(); });
+  new IntersectionObserver((entries) => {
+    inView = entries.some((e) => e.isIntersecting);
+    sync();
+  }, { threshold: 0.35 }).observe(film);
+}
 </script>
 </body>
 </html>

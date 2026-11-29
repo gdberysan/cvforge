@@ -70,13 +70,13 @@
         <button type="button" data-i="2" aria-pressed="false"><b>Performance</b><span>Ruta Norte</span></button>
       </fieldset>
       <div class="answer" id="answer" aria-live="polite"></div>
-      <p class="caption">Así se ve con Lucas, un ejemplo inventado que busca trabajo de marketing en CDMX. Abre la tercera: a veces la respuesta es no.</p>
+      <p class="caption">Lucas busca trabajo de marketing en CDMX. Abre la tercera: a veces la respuesta es no.</p>
     </section>
   </div>
 
   <section class="film" aria-label="Rumbo en 33 segundos">
     <div class="film-frame">
-      <video id="film" muted loop playsinline preload="none" width="1280" height="720" poster="/video/rumbo-film-poster.jpg" aria-label="Video sin sonido, 33 segundos: Rumbo te dice si vale la pena postularte y cuándo no, te arma el CV para esa vacante sin inventar nada (cada cifra sale de algo que hiciste) y te prepara para la entrevista." src="/video/rumbo-film-720p.mp4"></video>
+      <video id="film" muted loop playsinline preload="none" width="1280" height="720" poster="/video/rumbo-film-poster.jpg" data-phone-src="/video/rumbo-film-4x5.mp4" data-phone-poster="/video/rumbo-film-4x5-poster.jpg" aria-label="Video sin sonido, 33 segundos: Rumbo te dice si vale la pena postularte y cuándo no, te arma el CV para esa vacante sin inventar nada (cada cifra sale de algo que hiciste) y te prepara para la entrevista." src="/video/rumbo-film-720p.mp4"></video>
       <button type="button" class="film-toggle" id="film-toggle" aria-label="Pausar el video" aria-pressed="false" hidden>
         <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
         <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>
@@ -87,7 +87,7 @@
   <section class="how" aria-labelledby="h-how">
     <p class="kicker">Cómo funciona</p>
     <h2 id="h-how" class="how-h">Tres pasos, en este orden.</h2>
-    <p class="how-sub">Con Lucas, el mismo ejemplo inventado de arriba.</p>
+    <p class="how-sub">Con Lucas, el del ejemplo de arriba.</p>
     <ol class="how-steps">
       <li class="how-step">
         <div class="how-text">
@@ -148,7 +148,7 @@
           <p class="cv-contact"><span>Ciudad de México</span> · <span>lucas.lara@example.com</span> · <span>linkedin.com/in/lucaslara-demo</span></p>
         </header>
         <p class="cv-section">Experiencia</p>
-        <div class="cv-job"><b>Coordinador de Marketing Digital · Farmacias del Valle</b><span>2021 – 2025</span></div>
+        <div class="cv-job"><b>Coordinador de Marketing Digital · <i class="cv-co">Farmacias del Valle</i></b><span>2021 – 2025</span></div>
         <ul class="cv-bullets">
           <li>Operé campañas de <mark>Meta Ads</mark> y <mark>Google Ads</mark> para la tienda en línea con un presupuesto mensual de $450 mil MXN; el ROAS combinado pasó de 2.1 a 3.4 en seis meses al reestructurar por categoría, con conversiones de compra importadas desde <mark>GA4</mark>.<span class="cv-cite">Sale de: tu experiencia en Farmacias del Valle</span></li>
           <li>Diseñé en HubSpot (<mark>CRM</mark>) los flujos de recompra del programa de lealtad, con lo que la tasa de recompra a 60 días subió de 18% a 27% en el segmento de enfermedades crónicas.<span class="cv-cite">Sale de: tu experiencia en Farmacias del Valle</span></li>
@@ -228,14 +228,14 @@
       <div>
         <p class="price" aria-hidden="true">$3–6<span class="price-unit">USD</span></p>
         <h2 id="h-costs" class="price-label"><span class="vh">De 3 a 6 dólares. </span>Una búsqueda completa, en IA. Unos $55–110&nbsp;MXN.</h2>
-        <p class="price-note">Rumbo no te cobra: sin suscripción ni plan premium. Pagas solo la IA que usas, directo a quien la hace.</p>
+        <p class="price-note">De 25 a 40 vacantes analizadas y de 4 a 8 CVs, a los costos medidos de la tabla. Rumbo no te cobra: sin suscripción ni plan premium.</p>
       </div>
       <div>
         <table class="costs">
           <caption>Lo que pagas a la IA · promedio medido, noviembre de 2026 · pesos aproximados</caption>
           <tbody>
             <tr><td>Analizar una vacante</td><td>$0.04 USD<em>≈ $0.75 MXN</em></td></tr>
-            <tr><td>CV, carta y respuestas</td><td>$0.50 USD<em>≈ $9 MXN</em></td></tr>
+            <tr><td>CV, carta y respuestas</td><td>$0.50 USD<em>≈ $9.25 MXN</em></td></tr>
           </tbody>
         </table>
         <div class="fine">
@@ -317,7 +317,7 @@ function card(a) {
     </div>
     <p class="advice">${a.advice}</p>
     <div class="bar" aria-hidden="true">${[...bars].map(c => `<i class="${c}"></i>`).join('')}</div>
-    <p class="counts">${parts.map(x => `<span>${x}</span>`).join(' · ')}</p>
+    <p class="counts">${parts.map((x, i) => `<span>${i ? '· ' : ''}${x}</span>`).join(' ')}</p>
     <div class="met"><b>Lo que ya cumples</b><ul>${a.met.map(x => `<li>${x}</li>`).join('')}${a.more ? `<li class="more">+${a.more} más</li>` : ''}</ul></div>
     ${a.whys ? `<div class="missing gaps why"><b>Por qué cumples, dos ejemplos</b><ul>${a.whys.map(([n, w]) => `<li><strong>${n}</strong><span>${w}</span></li>`).join('')}</ul></div>` : ''}
     ${a.gaps ? `<div class="missing gaps"><b>${a.m ? 'Lo que te falta, y por qué' : 'Lo que tienes a medias, y por qué'}</b><ul>${a.gaps.map(([n, w]) => `<li><strong>${n}</strong><span>${w}</span></li>`).join('')}</ul></div>` : a.missing ? `<div class="missing"><b>${a.m ? 'Lo que te falta' : 'Lo que tienes a medias'}</b><span>${a.missing}</span></div>` : ''}`;
@@ -408,6 +408,12 @@ show(0);
 {
   const film = document.getElementById('film');
   const toggle = document.getElementById('film-toggle');
+  // A phone gets the 4:5 cut, made for it: its text is readable there. The
+  // tag keeps the 16:9 one (desktop, and the page's search data).
+  if (matchMedia('(max-width: 640px)').matches) {
+    film.poster = film.dataset.phonePoster;
+    film.src = film.dataset.phoneSrc;
+  }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let paused = still;
   const show = () => {
