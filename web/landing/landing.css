@@ -77,7 +77,8 @@
   --control: 48px;
   --control-l: 56px;
   --icon-xs: 12px; --icon-s: 14px; --icon: 18px; --icon-m: 22px; --icon-l: 26px;
-  --tile-s: 24px; --tile: 36px; --tile-l: 52px;
+  /* Sizes are --tile-*: plain --tile is the logo tile's colour (themed). */
+  --tile-s: 24px; --tile-m: 36px; --tile-l: 52px;
   --rail-wide: 48px; --rail-narrow: 40px;
   --bar: 8px; --bar-s: 6px;
   --dot: 6px;
@@ -160,7 +161,7 @@ a { color: var(--amber-ink); text-underline-offset: var(--underline-offset); tex
 a:focus-visible, button:focus-visible { outline: var(--line) solid var(--ink); outline-offset: var(--underline-offset); border-radius: var(--r-s); }
 
 /* The mark: a compass needle on the ink tile, settling once on load. */
-.mark { width: var(--tile); height: var(--tile); flex: none; }
+.mark { width: var(--tile-m); height: var(--tile-m); flex: none; }
 .mark .tile { fill: var(--tile); }
 .mark .fore { fill: var(--amber); }
 .mark .back { fill: var(--needle-back); }
@@ -619,9 +620,9 @@ footer a { color: var(--ink-faint); display: inline-flex; align-items: center; m
 /* The promises sit a fixed step under the button, in every language; the
    column no longer spreads its leftover height into that gap. */
 .hero > div:first-child > .promises { margin-top: var(--sp-40); padding-top: 0; }
-.promises li { display: grid; grid-template-columns: var(--tile) minmax(0, 1fr); gap: var(--sp-16); align-items: start; }
+.promises li { display: grid; grid-template-columns: var(--tile-m) minmax(0, 1fr); gap: var(--sp-16); align-items: start; }
 .promise-icon {
-  width: var(--tile); height: var(--tile); border-radius: var(--r-m); display: inline-flex; align-items: center; justify-content: center;
+  width: var(--tile-m); height: var(--tile-m); border-radius: var(--r-m); display: inline-flex; align-items: center; justify-content: center;
   background: var(--well); color: var(--amber-ink);
 }
 .promise-icon svg { width: var(--icon); height: var(--icon); }
