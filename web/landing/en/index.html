@@ -274,13 +274,15 @@
     <a class="made-by" href="https://korven.dev">
       <span>Made by</span>
       <span class="vh">Korven</span>
-      <span class="korven" aria-hidden="true">K<svg viewBox="0 0 16 17" class="korven-hex"><title>O</title><polygon points="8,1 15,4.8 15,12.2 8,16 1,12.2 1,4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="8.5" r="2.8" fill="#FF8A2B"/></svg>RVEN</span>
+      <span class="korven" aria-hidden="true">K<svg viewBox="0 0 16 17" class="korven-hex"><title>O</title><polygon points="8,1 15,4.8 15,12.2 8,16 1,12.2 1,4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="8.5" r="2.8"/></svg>RVEN</span>
     </a>
     <nav aria-label="Links"><a href="/app/privacidad/">How your privacy is kept</a><a href="https://github.com/gdberysan/cvforge">Open source</a></nav>
   </footer>
 </div>
 
 <script>
+// The phone breakpoint, read from the stylesheet's --phone token.
+const PHONE = getComputedStyle(document.documentElement).getPropertyValue('--phone').trim();
 const A = [
   { title: 'Growth Lead', company: 'Nuvei Pagos', verdict: 'Worth it',
     advice: 'Apply, and be honest in the cover letter about what’s missing.',
@@ -345,7 +347,7 @@ show(0);
   const step = document.querySelector('.how-step:last-child');
   const sheet = step?.querySelector('.cv-sheet');
   if (!sheet || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const pace = matchMedia('(max-width: 640px)').matches ? 0.72 : 1;
+  const pace = matchMedia(PHONE).matches ? 0.72 : 1;
   const key = (s) => s.trim().toLowerCase();
   const chips = new Map([...step.querySelectorAll('.cv-asks li')].map((li) => [key(li.textContent), li]));
   const replay = sheet.querySelector('.cv-replay');
@@ -417,7 +419,7 @@ for (const a of document.querySelectorAll('a[href^="/app/"]')) a.addEventListene
   const toggle = document.getElementById('film-toggle');
   // A phone gets the 4:5 cut, made for it: its text is readable there. The
   // tag keeps the 16:9 one (desktop, and the page's search data).
-  if (matchMedia('(max-width: 640px)').matches) {
+  if (matchMedia(PHONE).matches) {
     film.poster = film.dataset.phonePoster;
     film.src = film.dataset.phoneSrc;
   }
@@ -442,6 +444,40 @@ for (const a of document.querySelectorAll('a[href^="/app/"]')) a.addEventListene
     inView = entries.some((e) => e.isIntersecting);
     sync();
   }, { threshold: 0.35 }).observe(film);
+}
+
+// The FAQ as an accordion: each question becomes a button over its answer.
+// The page itself keeps every answer in its markup (search data, and
+// anyone without scripts reads them all open).
+{
+  const list = document.querySelector('.faq');
+  if (list) {
+    list.querySelectorAll('li').forEach((li, i) => {
+      const h = li.querySelector('h3');
+      const a = li.querySelector('p');
+      if (!h || !a) return;
+      a.id = `faq-a-${i}`;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'faq-q';
+      b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-controls', a.id);
+      const q = document.createElement('span');
+      q.innerHTML = h.innerHTML;
+      const sign = document.createElement('span');
+      sign.className = 'faq-sign';
+      sign.setAttribute('aria-hidden', 'true');
+      b.append(q, sign);
+      h.replaceChildren(b);
+      li.classList.add('is-closed');
+      b.addEventListener('click', () => {
+        const open = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', String(open));
+        li.classList.toggle('is-closed', !open);
+      });
+    });
+    list.classList.add('is-accordion');
+  }
 }
 </script>
 </body>
