@@ -1,0 +1,15 @@
+# Rumbo
+
+> Rumbo is a web app for job seekers (Spanish first, also in English). You paste a job posting and it tells you, honestly, whether the job is worth applying to: which requirements you meet, which you don't, and whether one rules you out (location, time zone or work permit). If it is worth it, Rumbo writes a CV tailored to that posting, with the keywords ATS filters look for, and it never writes anything the person has not actually done: every line and figure is checked against their own experience. If the person gets a call, it prepares them for the interview with likely questions and answers built from their own stories.
+
+- No account and no sign-up. The CV and applications live in the person's browser, optionally in their own Google Drive; nothing is kept on Rumbo's servers.
+- Rumbo charges nothing. The first try is paid by Rumbo; after that the person uses their own Anthropic API key and pays only for the AI: about $0.04 USD to analyse a posting and about $0.50 USD for a CV, cover letter and answers (measured averages, November 2026).
+- It works in any browser, on a phone or a computer; a Chrome extension for LinkedIn job pages is coming.
+- Made by Gerardo (Korven, https://korven.dev) while looking for a job himself. Open source: https://github.com/gdberysan/cvforge
+
+## Pages
+
+- [Rumbo, in Spanish](https://rumbo.korven.dev/): what it does, how it works, what it won't do, what it costs, common questions
+- [Rumbo, in English](https://rumbo.korven.dev/en/)
+- [Privacy](https://rumbo.korven.dev/app/privacidad/): what is stored and what is sent where
+- [Open the app](https://rumbo.korven.dev/app/)

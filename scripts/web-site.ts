@@ -89,21 +89,148 @@ export function vercelSource(pattern: string): string {
 }
 
 /**
- * The landing's extension button: the Chrome Web Store page once there is
- * one; until then, the "coming soon" line between the EXTENSION markers.
+ * The landing's extension card. Until the Chrome Web Store has it, the card
+ * shows what is true today (every block between EXTENSION markers: its
+ * "coming soon" status and how to bring a posting in without it), never
+ * install steps for something nobody can install yet. Once there is a store
+ * page those blocks go and the steps (between EXTENSION-LIVE) appear, with
+ * the store button where STORE-BUTTON stands.
  */
 export function withStore(html: string, store: string, label = 'Agregar a Chrome'): string {
-  return html.replace(/<!--EXTENSION-->[\s\S]*?<!--\/EXTENSION-->/, (soon) =>
-    store
-      ? `<a class="btn" href="${store}" target="_blank" rel="noreferrer">${label}</a>`
-      : soon.replace(/<!--\/?EXTENSION-->/g, ''),
+  const button = `<a class="btn" href="${store}" target="_blank" rel="noreferrer">${label}</a>`
+  return html
+    .replace(/<!--EXTENSION-->([\s\S]*?)<!--\/EXTENSION-->/g, (_, soon: string) =>
+      store ? '' : soon,
+    )
+    .replace(/<!--EXTENSION-LIVE-->([\s\S]*?)<!--\/EXTENSION-LIVE-->/, (_, live: string) =>
+      store ? live.replace('<!--STORE-BUTTON-->', button) : '',
+    )
+}
+
+const SITE_URL = 'https://rumbo.korven.dev'
+
+const textOf = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+/** The visible common questions, read back from the page: the structured data can't drift from them. */
+export function faqOf(html: string): { q: string; a: string }[] {
+  const list = html.match(/<ul class="faq">([\s\S]*?)<\/ul>/)?.[1] ?? ''
+  return [...list.matchAll(/<li><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/li>/g)].map((m) => ({
+    q: textOf(m[1] ?? ''),
+    a: textOf(m[2] ?? ''),
+  }))
+}
+
+/**
+ * What search engines and AI assistants read about the page (schema.org,
+ * JSON-LD), built from the page itself: its title, description, questions
+ * and film. No offer or price: "free" would be wrong, people pay the AI.
+ */
+export function structuredData(html: string): string {
+  const lang = html.match(/<html lang="([a-z]+)"/)?.[1] ?? 'es'
+  const url = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? `${SITE_URL}/`
+  const title = textOf(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? 'Rumbo')
+  const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ''
+  const org = {
+    '@type': 'Organization',
+    '@id': 'https://korven.dev/#org',
+    name: 'Korven',
+    url: 'https://korven.dev',
+  }
+  const graph: Record<string, unknown>[] = [
+    org,
+    {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#maker`,
+      name: 'Gerardo',
+      worksFor: { '@id': org['@id'] },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: 'Rumbo',
+      inLanguage: ['es', 'en'],
+      publisher: { '@id': org['@id'] },
+    },
+    {
+      '@type': 'WebApplication',
+      '@id': `${SITE_URL}/#app`,
+      name: 'Rumbo',
+      url: `${SITE_URL}/app/`,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web browser',
+      browserRequirements: 'Requires JavaScript',
+      description,
+      inLanguage: ['es', 'en'],
+      creator: { '@id': `${SITE_URL}/#maker` },
+      publisher: { '@id': org['@id'] },
+      sameAs: ['https://github.com/gdberysan/cvforge'],
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#page`,
+      url,
+      name: title,
+      description,
+      inLanguage: lang,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#app` },
+      primaryImageOfPage: html.match(/<meta property="og:image" content="([^"]+)"/)?.[1],
+    },
+  ]
+  const faq = faqOf(html)
+  if (faq.length)
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      inLanguage: lang,
+      isPartOf: { '@id': `${url}#page` },
+      mainEntity: faq.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    })
+  const video = html.match(/<video[^>]*>/)?.[0]
+  if (video) {
+    const attr = (n: string) => video.match(new RegExp(`\\s${n}="([^"]*)"`))?.[1] ?? ''
+    graph.push({
+      '@type': 'VideoObject',
+      '@id': `${url}#film`,
+      name: lang === 'es' ? 'Rumbo en 33 segundos' : 'Rumbo in 33 seconds',
+      description: attr('aria-label'),
+      thumbnailUrl: `${SITE_URL}${attr('poster')}`,
+      contentUrl: `${SITE_URL}${attr('src')}`,
+      uploadDate: '2026-11-26',
+      duration: 'PT33S',
+      inLanguage: lang,
+    })
+  }
+  // "<" escaped: a value can never close the script element.
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(
+    /</g,
+    '\\u003c',
   )
+  return `<script type="application/ld+json">${json}</script>`
+}
+
+/** The app is for people, not search results: everything under it but the privacy page says noindex. */
+export const APP_NOINDEX = {
+  source: '/app/((?!privacidad/).*)',
+  headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
 }
 
 /** A landing page as served: the store button filled in, its own CSP first in <head>. */
 function landingPage(file: string, store: string, label?: string): string {
   const beacon = /^[0-9a-f]{32}$/.test(CF_BEACON_TOKEN)
   let html = withStore(readFileSync(file, 'utf8'), store, label)
+  html = html.replace('</head>', `${structuredData(html)}\n</head>`)
   if (beacon) html = html.replace('</body>', `${beaconTag(CF_BEACON_TOKEN)}\n</body>`)
   const meta = `<meta http-equiv="Content-Security-Policy" content="${landingPolicy(inlineHashes(html), beacon)}">`
   return html.replace('<head>', `<head>\n${meta}`)
@@ -148,6 +275,13 @@ if (process.argv[1]?.endsWith('web-site.ts')) {
   )
   copyFileSync(path.join('web', 'landing', 'landing.css'), path.join(SITE, 'landing.css'))
   copyFileSync(path.join('web', 'app', 'icon.svg'), path.join(SITE, 'favicon.svg'))
+  // For search engines and AI assistants: what to crawl, which pages exist, a plain summary.
+  for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt'])
+    copyFileSync(path.join('web', 'landing', f), path.join(SITE, f))
+  // IndexNow (Bing, which ChatGPT search and Copilot read; Yandex, Seznam…): the key
+  // proves the site is ours when scripts/indexnow.ts announces changed pages.
+  const indexNowKey = readFileSync(path.join('web', 'landing', 'indexnow-key.txt'), 'utf8').trim()
+  writeFileSync(path.join(SITE, `${indexNowKey}.txt`), indexNowKey)
   // The link preview LinkedIn and others show (og:image on each landing).
   for (const og of ['og.jpg', 'og-en.jpg'])
     copyFileSync(path.join('web', 'landing', og), path.join(SITE, og))
@@ -208,6 +342,7 @@ if (process.argv[1]?.endsWith('web-site.ts')) {
             headers: Object.entries(h).map(([key, value]) => ({ key, value })),
           })),
           { source: '/version.json', headers: LEGACY_HEADERS },
+          APP_NOINDEX,
         ],
         redirects: [LEGACY_REDIRECT],
         functions: { 'api/trial.mjs': { maxDuration: 800 } },

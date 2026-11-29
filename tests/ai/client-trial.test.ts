@@ -43,11 +43,14 @@ describe('openingTokens', () => {
     expect(openingTokens('compose-cv', 16_000, true)).toBe(14_000)
     expect(openingTokens('verify-distortion', 16_000, true)).toBe(6_000)
     expect(openingTokens('compose-cv', 8_000, true)).toBe(8_000)
+    expect(openingTokens('interview-prep', 21_000, true)).toBe(18_000)
+    expect(openingTokens('interview-prep-refine', 21_000, true)).toBe(13_000)
   })
 
   it('leaves the full allowance with the person’s own key, and for an unlisted stage', () => {
     expect(openingTokens('compose-cv', 16_000, false)).toBe(16_000)
-    expect(openingTokens('interview-prep', 21_000, true)).toBe(21_000)
+    expect(openingTokens('interview-prep', 21_000, false)).toBe(21_000)
+    expect(openingTokens('prep-unknown', 21_000, true)).toBe(21_000)
     expect(openingTokens(undefined, 16_000, true)).toBe(16_000)
   })
 })
@@ -77,7 +80,7 @@ describe('callStructured on the trial', () => {
   it('does not retry a cut-off at the full allowance', async () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {})
     createMock.mockResolvedValue(answer('max_tokens'))
-    await expect(call('interview-prep')).rejects.toMatchObject({ kind: 'invalid-output' })
+    await expect(call('unlisted-stage')).rejects.toMatchObject({ kind: 'invalid-output' })
     expect(createMock).toHaveBeenCalledTimes(1)
     error.mockRestore()
   })
