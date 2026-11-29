@@ -203,14 +203,13 @@ export function structuredData(html: string): string {
     graph.push({
       '@type': 'VideoObject',
       '@id': `${url}#film`,
-      name: lang === 'es' ? 'Rumbo en 33 segundos' : 'Rumbo in 33 seconds',
+      name: lang === 'es' ? 'Rumbo en 28 segundos' : 'Rumbo in 28 seconds',
       description: attr('aria-label'),
       thumbnailUrl: `${SITE_URL}${attr('poster')}`,
       contentUrl: `${SITE_URL}${attr('src')}`,
-      uploadDate: '2026-11-26',
-      duration: 'PT33S',
-      // The film is in Spanish on both pages (the English one says so).
-      inLanguage: 'es',
+      uploadDate: '2026-11-28',
+      duration: 'PT28S',
+      inLanguage: lang,
     })
   }
   // "<" escaped: a value can never close the script element.
