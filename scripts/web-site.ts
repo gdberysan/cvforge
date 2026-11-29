@@ -209,7 +209,8 @@ export function structuredData(html: string): string {
       contentUrl: `${SITE_URL}${attr('src')}`,
       uploadDate: '2026-11-26',
       duration: 'PT33S',
-      inLanguage: lang,
+      // The film is in Spanish on both pages (the English one says so).
+      inLanguage: 'es',
     })
   }
   // "<" escaped: a value can never close the script element.
