@@ -41,6 +41,8 @@ const TRIAL_OPENING_TOKENS: Record<string, number> = {
   'extract-requirements': 5_000, // 2,861
   'parse-cv-evidence': 8_000, // 942 (3 samples; grows with the CV)
   'parse-cv-profile': 4_000, // 530 (3 samples)
+  'interview-prep': 18_000, // 11,588 (3 samples); ≈15k live on the trial, 2026-11-26
+  'interview-prep-refine': 13_000, // 8,541 (2 samples)
 }
 
 /** The allowance a call opens with: smaller on the trial for a known stage. */

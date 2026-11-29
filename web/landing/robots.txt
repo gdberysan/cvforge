@@ -1,0 +1,8 @@
+# Rumbo (rumbo.korven.dev). Search engines and AI assistants are welcome on the landing pages.
+# The app under /app/ answers with X-Robots-Tag: noindex instead of a Disallow, so crawlers can read that.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /trial/
+
+Sitemap: https://rumbo.korven.dev/sitemap.xml
