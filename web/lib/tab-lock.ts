@@ -7,7 +7,7 @@
  * - the first tab takes the lock and keeps it until it closes;
  * - a later tab finds it held and says so, offering "use it here";
  * - "use it here" steals the lock: the old owner is told (its lock promise
- *   rejects), closes its database cleanly, and shows that CVForge moved.
+ *   rejects), closes its database cleanly, and shows that Rumbo moved.
  *
  * `locks` is injectable so the rules are tested without a browser.
  */

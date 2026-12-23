@@ -12,7 +12,7 @@
  *   done     a long job you were waiting on finished (two quick pulses)
  *   failed   it did not (a heavier double buzz)
  *
- * No sound, on purpose: CVForge is used in offices and before calls.
+ * No sound, on purpose: Rumbo is used in offices and before calls.
  * On by default; Ajustes turns it off for this device only.
  */
 export type Haptic = 'tick' | 'confirm' | 'done' | 'failed'

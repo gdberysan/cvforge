@@ -19,14 +19,14 @@ datos inventados.
 ## Lo que este proyecto NO va a aceptar
 
 - **Cualquier cosa que deje al modelo afirmar algo que no está en la
-  evidencia.** La promesa central es que CVForge nunca inventa nada sobre
+  evidencia.** La promesa central es que Rumbo nunca inventa nada sobre
   quien lo usa. Cuando la calidad del texto choca con el riesgo de inventar,
   gana no inventar.
 - **Suavizar el veredicto** para que más vacantes salgan «vale la pena». Un
   cambio en `decideVerdict` solo puede hacerlo más estricto.
 - **Cuentas, registro, telemetría** ni servidores nuestros de por medio. Los
   datos se quedan en la máquina.
-- **Scraping de portales de empleo o postulación automática.** CVForge ayuda a
+- **Scraping de portales de empleo o postulación automática.** Rumbo ayuda a
   decidir y a preparar; no postula por nadie ni automatiza cuentas ajenas.
 - **Texto de interfaz en el código.** Todo va en `lib/i18n/dictionary.ts`, en
   español **y** en inglés.
@@ -70,7 +70,7 @@ Los fallos de seguridad **no** van en un issue público: ver
 
 ## Licencia
 
-El código va con licencia MIT. La **marca** (los nombres «CVForge» y
+El código va con licencia MIT. La **marca** (los nombres «Rumbo» y
 «Korven», el wordmark, el emblema y el icono) tiene su propio aviso y no entra
 en ella: si publicas un fork, ponle tu nombre.
 
@@ -94,14 +94,14 @@ made-up data.
 ## What this project will NOT take
 
 - **Anything that lets the model claim something the evidence doesn't
-  support.** The core promise is that CVForge never invents anything about its
+  support.** The core promise is that Rumbo never invents anything about its
   user. When writing quality trades against fabrication risk, not inventing
   wins.
 - **Softening the verdict** so more postings come out "worth it". A change to
   `decideVerdict` may only make it stricter.
 - **Accounts, sign-up, telemetry**, or servers of ours in the path. Data stays
   on the machine.
-- **Job-board scraping or automated applying.** CVForge helps you decide and
+- **Job-board scraping or automated applying.** Rumbo helps you decide and
   prepare; it doesn't apply on anyone's behalf or automate third-party
   accounts.
 - **UI copy in code.** Every string goes in `lib/i18n/dictionary.ts`, in
@@ -144,6 +144,6 @@ Security bugs don't go in public issues — see [`SECURITY.md`](SECURITY.md).
 
 ## Licence
 
-Code is MIT. The **brand** (the "CVForge" and "Korven" names, wordmark, emblem
+Code is MIT. The **brand** (the "Rumbo" and "Korven" names, wordmark, emblem
 and icon) has its own notice and isn't included: if you publish a fork, give it
 your own name.

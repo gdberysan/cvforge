@@ -7,7 +7,7 @@ import { IconHome, IconPerson, IconSettings } from './icons'
 
 /**
  * Three places (friendly redesign 2026-11-21): Today holds the box and the
- * applications; My experience holds what CVForge may say about you (and the
+ * applications; My experience holds what Rumbo may say about you (and the
  * base CVs); Settings the rest. Each owns the routes that open from it.
  */
 const ITEMS = [

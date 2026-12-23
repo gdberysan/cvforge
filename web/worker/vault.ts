@@ -1,5 +1,5 @@
 /**
- * The password lock's file format. With a password set, everything CVForge
+ * The password lock's file format. With a password set, everything Rumbo
  * keeps in the browser — the database and the settings with the Anthropic
  * key — lives on disk only as one sealed file, and is opened into memory
  * when the person types the password.

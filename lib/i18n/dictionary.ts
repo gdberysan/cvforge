@@ -57,7 +57,7 @@ const en = {
     'Your Anthropic account is out of credits. Add more at console.anthropic.com and try again. Your text is still here.',
   'error.timeout': 'That took too long. Try again. Your text is still here.',
   'error.invalid-output':
-    "The answer came back in an unexpected format. Try again. If it keeps happening, it's a bug in CVForge.",
+    "The answer came back in an unexpected format. Try again. If it keeps happening, it's a bug in Rumbo.",
   'error.unknown': 'Something went wrong talking to Anthropic.',
   'error.trial-ended':
     'Your free trial is used up. To keep going, add your own key in Settings: it takes about 5 minutes, and everything of yours stays here.',
@@ -142,7 +142,7 @@ const en = {
   'push.remove': 'remove',
   'push.unnamed': 'Unnamed device',
   'push.enabled': 'Notifications are on for this device.',
-  'push.denied': 'Notifications are blocked for CVForge in this browser’s settings.',
+  'push.denied': 'Notifications are blocked for Rumbo in this browser’s settings.',
   'push.failed': 'That did not work. Try again.',
   'push.testSent': 'Test sent.',
   'push.testFailed': 'No device received the test.',
@@ -238,11 +238,11 @@ const en = {
   'start.keyEyebrow': 'Step 1 of 3 · about 5 minutes',
   'start.keyTitle': 'First, your AI key.',
   'start.keyLede':
-    'CVForge uses Claude, the AI made by Anthropic, to read postings and write your CVs. With a key of your own you pay only for what you use, straight to Anthropic: about $0.04 USD per posting. The key stays on this device.',
+    'Rumbo uses Claude, the AI made by Anthropic, to read postings and write your CVs. With a key of your own you pay only for what you use, straight to Anthropic: about $0.04 USD per posting. The key stays on this device.',
   'start.trialTitle': 'Try it free.',
   'start.trialTitleEnd': 'With your own CV.',
   'start.trialLede':
-    'CVForge reads your CV, analyses a posting and writes you a CV for it. This first time is on us; to keep going afterwards, you use your own AI key.',
+    'Rumbo reads your CV, analyses a posting and writes you a CV for it. This first time is on us; to keep going afterwards, you use your own AI key.',
   'trial.cta': 'Try it free with my CV',
   'trial.starting': 'Starting…',
   'trial.note':
@@ -254,13 +254,13 @@ const en = {
   'start.lookTitle': 'Worth applying?',
   'start.lookTitleEnd': "You'll know in a minute.",
   'start.lookLede':
-    "Paste a job posting and CVForge compares it with your real experience: whether it's worth it, what you meet and what you're missing. It never makes anything up about you, and your data stays in your browser.",
+    "Paste a job posting and Rumbo compares it with your real experience: whether it's worth it, what you meet and what you're missing. It never makes anything up about you, and your data stays in your browser.",
   'start.lookCta': 'Try it with my CV',
   'start.lookCost':
     'Free. You only pay for the AI you use, a few cents per posting, straight to Anthropic.',
   'start.lookExample': 'See it with an example',
   'start.lookWho':
-    'Lucas, a made-up example, is looking for marketing work in Mexico City. These are the real answers CVForge gave for three postings.',
+    'Lucas, a made-up example, is looking for marketing work in Mexico City. These are the real answers Rumbo gave for three postings.',
   'start.back': '← Back to the example',
   'start.privacy': 'How your privacy is kept',
   'start.importEyebrow': 'Step 2 of 3',
@@ -268,7 +268,7 @@ const en = {
   'start.tryLede': 'Ready. Bring a posting you like, or try the sample one below.',
   'settings.page.title': 'Settings',
   'settings.page.eyebrow': 'Your key and your data',
-  'settings.page.lede': 'What CVForge needs to work, and where your things live.',
+  'settings.page.lede': 'What Rumbo needs to work, and where your things live.',
   'settings.group.status': 'Where things stand',
   'settings.group.key': 'Your key',
   'settings.group.look': 'Language and vibration',
@@ -279,7 +279,7 @@ const en = {
     'Nothing can be analysed without it. It is sent only to Anthropic.',
   'settings.trial.title': "You're on the free trial",
   'settings.trial.lede':
-    'This time CVForge pays. When it runs out, add your key here and pick up where you left off.',
+    'This time Rumbo pays. When it runs out, add your key here and pick up where you left off.',
   'settings.trial.left': 'About {pct}% of your trial is left.',
   'settings.trial.leftAll': 'Almost all of your trial is left.',
   'settings.trial.endedLede':
@@ -295,7 +295,7 @@ const en = {
   'settings.status.backupOn': 'A copy is made every day. The last one was on {date}.',
   'settings.status.backupNone': 'No automatic copy yet. The first one is made within minutes.',
   'settings.lede':
-    "CVForge talks to Anthropic only, with a key that's yours. The key stays on this computer and only your user account can read it. Treat it like a password.",
+    "Rumbo talks to Anthropic only, with a key that's yours. The key stays on this computer and only your user account can read it. Treat it like a password.",
   'settings.envManaged':
     'A key is set in the environment (ANTHROPIC_API_KEY). It takes precedence over anything saved here.',
   'settings.keyLabel': 'Anthropic key',
@@ -332,9 +332,9 @@ const en = {
   'nav.skip': 'Skip to content',
   'nav.quitFailed': "couldn't quit, try again",
   'nav.update': 'v{v} available',
-  'shutdown.title': 'CVForge is off',
+  'shutdown.title': 'Rumbo is off',
   'shutdown.body':
-    'Everything is saved. You can close this tab. To come back, double-click CVForge again.',
+    'Everything is saved. You can close this tab. To come back, double-click Rumbo again.',
   'settings.saving': 'Checking with Anthropic…',
   'settings.key.show': 'Show',
   'settings.key.paste': 'Paste my key',
@@ -421,11 +421,10 @@ const en = {
     'This is the demo, so nothing is saved. The full version runs on your computer, with your data.',
   'error.demo-miss':
     'The demo can only analyse the sample postings above. The full version analyses any posting you paste.',
-  'error.not-sqlite':
-    "That file isn't a database. Pick the file you downloaded as a CVForge backup.",
-  'error.not-a-cvforge-backup': 'That database file is not a CVForge backup.',
+  'error.not-sqlite': "That file isn't a database. Pick the file you downloaded as a Rumbo backup.",
+  'error.not-a-cvforge-backup': 'That database file is not a Rumbo backup.',
   'error.backup-too-new':
-    'That backup was made by a newer version of CVForge, and this version would read it wrong. Update CVForge first, then restore it.',
+    'That backup was made by a newer version of Rumbo, and this version would read it wrong. Update Rumbo first, then restore it.',
   'error.forbidden': 'Blocked for safety. Reload the page and try again.',
   'demo.banner':
     'Demo with made-up data and results generated in advance. The full version runs on your computer, with your own key.',
@@ -537,7 +536,7 @@ const en = {
   'verdictBand.see': 'See the analysis',
   'today.seeAll': 'See all',
   'today.shotsHint':
-    'On LinkedIn, take screenshots of the posting and share them with CVForge. They show up here on their own.',
+    'On LinkedIn, take screenshots of the posting and share them with Rumbo. They show up here on their own.',
   'home.ask': "Is that posting worth it? Bring it here and you'll know in half a minute.",
   'today.unsent': 'Documents ready. Did you send it?',
   'today.decide': "Worth it and still undecided. Decide while it's open.",
@@ -637,7 +636,7 @@ const en = {
   'coverage.aria': '{strong} of {total} must-haves strongly backed by your experience',
 
   // ---- evidence ----
-  'evidence.lede': 'Everything CVForge can say about you comes from here. Nothing else.',
+  'evidence.lede': 'Everything Rumbo can say about you comes from here. Nothing else.',
   'evidence.eyebrow': 'Your record',
   'evidence.save.saving': 'saving',
   'evidence.save.saved': 'saved',
@@ -654,9 +653,9 @@ const en = {
   'evidence.orphans.lede':
     'These were saved under roles that are no longer on your profile. Importing a CV again can drop a role. They still count in the analysis: keep and edit them, or delete what no longer applies.',
   'evidence.nudge.stub':
-    "Still your CV's own lines. Answer a few questions and CVForge adds what didn't fit.",
+    "Still your CV's own lines. Answer a few questions and Rumbo adds what didn't fit.",
   'evidence.nudge.empty':
-    'Nothing here yet. Answer a few questions and CVForge writes up what you did: only what you tell it, nothing made up.',
+    'Nothing here yet. Answer a few questions and Rumbo writes up what you did: only what you tell it, nothing made up.',
   'evidence.addManual': 'Add an entry',
   'evidence.showing.unquantified': 'Only the results without a number',
   'evidence.showing.untagged': 'Only the entries without tags',
@@ -828,7 +827,7 @@ const en = {
   'import.eyebrow': 'Import',
   'import.title': 'Drop in your CV',
   'import.lede':
-    'CVForge reads your jobs, dates and what you wrote. Nothing is saved until you review it.',
+    'Rumbo reads your jobs, dates and what you wrote. Nothing is saved until you review it.',
   'import.placeholder': 'Paste the full text of your CV…',
   'import.aria': 'CV text',
   'import.drop': 'Drop your CV here',
@@ -877,7 +876,7 @@ const en = {
   'import.skeleton': 'Outline',
   'import.roles': '{n} roles',
   'import.lede2':
-    "These are your CV's own words, kept as they are. They're a starting point, not the finished version. Expand each role afterwards and CVForge will ask what the page had no space for.",
+    "These are your CV's own words, kept as they are. They're a starting point, not the finished version. Expand each role afterwards and Rumbo will ask what the page had no space for.",
   'import.credentials': 'Also in this CV',
   'import.credentials.lede':
     "Saved with your profile, but there's nothing to expand here. If something's wrong, fix it in your original CV and import again.",
@@ -894,7 +893,7 @@ const en = {
   'pipeline.eyebrow': 'Pipeline',
   'pipeline.empty.title': 'Your applications will live here',
   'pipeline.empty.lede':
-    'Paste the first posting that catches your eye. Before you write a word, CVForge tells you whether it is worth your time.',
+    'Paste the first posting that catches your eye. Before you write a word, Rumbo tells you whether it is worth your time.',
   'pipeline.worth.one': '{n} worth pursuing',
   'pipeline.worth.other': '{n} worth pursuing',
   'pipeline.none': 'Nothing open worth pursuing',
@@ -936,7 +935,7 @@ const en = {
   'story.why': 'See why',
   'story.gaps': 'What is missing',
   'story.gapsLede':
-    "Only what you really did counts. Anything you don't have stays out: CVForge never invents.",
+    "Only what you really did counts. Anything you don't have stays out: Rumbo never invents.",
   'story.cv': 'Documents for {company}',
   'story.cvPlain': 'Documents for this posting',
   'story.send': 'Sent it yet?',
@@ -1065,7 +1064,7 @@ const en = {
   'drive.error.denied': 'Google did not give access. Try again and choose Allow.',
   'drive.error.busy': 'A paid step is running. Sync again when it finishes.',
   'drive.error.network': 'Could not reach your Drive. Check your connection and try again.',
-  'drive.return.done': 'Back to CVForge…',
+  'drive.return.done': 'Back to Rumbo…',
   'web.backup.bodyDrive':
     'Connect your Google Drive to keep them safe and see them on your phone and computer. Or save a copy as a file.',
   'web.backup.title': 'Your data lives only in this browser',
@@ -1076,7 +1075,7 @@ const en = {
   'web.backup.saved':
     'Copy saved to your Downloads. To open it on another device: Settings, Import.',
   'prep.wait.note':
-    'It usually takes 3 to 5 minutes. You can move around CVForge meanwhile: it saves itself when it is done.',
+    'It usually takes 3 to 5 minutes. You can move around Rumbo meanwhile: it saves itself when it is done.',
   'prep.cv.asks': 'They may ask:',
   'prep.questions.storiesGroup': 'Your stories',
   'prep.beat.missing.situation': 'what the situation was',
@@ -1269,7 +1268,7 @@ const en = {
   'studio.flag.reviewed': 'Reviewed',
   'studio.reviewedCount': '{r}/{n} reviewed',
   'studio.failed': "Couldn't write the CV. Nothing was saved. Try again.",
-  'studio.downloadFailed': 'The download failed. Check that CVForge is still open and try again.',
+  'studio.downloadFailed': 'The download failed. Check that Rumbo is still open and try again.',
   'studio.printHint':
     'Choose "Save as PDF" as the destination and turn off "Headers and footers". The browser remembers both.',
   'studio.pdfPage': 'Page {n} of {total}',
@@ -1281,32 +1280,32 @@ const en = {
   'share.ledeReady':
     'It is all here. Press Analyse and in under a minute you will know whether it is worth it, what you meet and what you lack.',
   'share.setupFirst':
-    'To analyse this job, CVForge first needs your AI key and your CV. About 5 minutes, only once.',
-  'share.setupCta': 'Set up CVForge',
+    'To analyse this job, Rumbo first needs your AI key and your CV. About 5 minutes, only once.',
+  'share.setupCta': 'Set up Rumbo',
   'waysIn.title': 'Bring jobs in from where you look',
   'waysIn.extension.title': 'Analyse straight from LinkedIn',
   'waysIn.extension.body':
-    "With CVForge's Chrome extension, a button beside each job's title brings it here, ready to analyse.",
-  'waysIn.extension.step1': 'Add CVForge to Chrome.',
+    "With Rumbo's Chrome extension, a button beside each job's title brings it here, ready to analyse.",
+  'waysIn.extension.step1': 'Add Rumbo to Chrome.',
   'waysIn.extension.step2': 'Open a job on LinkedIn.',
-  'waysIn.extension.step3': 'Press “Analyse in CVForge” beside the title.',
+  'waysIn.extension.step3': 'Press “Analyse in Rumbo” beside the title.',
   'waysIn.extension.add': 'Add to Chrome',
   'waysIn.extension.soon': 'Coming soon to the Chrome Web Store',
   'waysIn.phone.title': 'Share jobs from your phone',
   'waysIn.phone.body':
-    'Install CVForge and it appears in your phone’s Share menu: from LinkedIn or any app, share the job (or screenshots of it) and it opens here, ready.',
-  'waysIn.phone.step1': 'Install CVForge on your phone.',
+    'Install Rumbo and it appears in your phone’s Share menu: from LinkedIn or any app, share the job (or screenshots of it) and it opens here, ready.',
+  'waysIn.phone.step1': 'Install Rumbo on your phone.',
   'waysIn.phone.step2': 'On LinkedIn, open a job and tap Share.',
-  'waysIn.phone.step3': 'Choose CVForge.',
-  'waysIn.phone.install': 'Install CVForge',
+  'waysIn.phone.step3': 'Choose Rumbo.',
+  'waysIn.phone.install': 'Install Rumbo',
   'waysIn.phone.manual': 'In Chrome’s menu (⋮), tap “Install app”.',
-  'waysIn.ios.title': 'Keep CVForge on your phone',
+  'waysIn.ios.title': 'Keep Rumbo on your phone',
   'waysIn.ios.body':
     'In Safari, tap Share, then “Add to Home Screen”. To analyse a job, copy its text and paste it in Analyse.',
   'waysIn.dismiss': 'Not now',
   'waysIn.settings': 'Ways to bring jobs in',
   'waysIn.settingsLede':
-    'From your computer, the Chrome extension. From your phone, install CVForge and share jobs to it.',
+    'From your computer, the Chrome extension. From your phone, install Rumbo and share jobs to it.',
   'share.titleShared': 'Analyse this posting',
   'share.noReader': "This version can't read LinkedIn links. Paste the posting text below.",
   'share.fetchFailed':
@@ -1445,7 +1444,7 @@ const en = {
   'studio.previewWhole': 'See the whole CV',
   'studio.previewFirstPage': 'See the first page only',
   'studio.previewTitle': 'CV preview',
-  'web.job.keepOpen': 'Working. Keep CVForge open until it finishes. Leaving the page can stop it.',
+  'web.job.keepOpen': 'Working. Keep Rumbo open until it finishes. Leaving the page can stop it.',
   'web.job.interrupted':
     "A paid step was cut off when the page closed ({n}). There's no way to know what it cost. Run it again when you're ready.",
   'web.job.unknownTitle': 'Calls with an unknown cost',
@@ -1469,21 +1468,21 @@ const en = {
   'privacy.title': 'Your privacy',
   'privacy.eyebrow': 'What happens to your data',
   'privacy.flow.aria':
-    'Where your data goes: it stays in your browser; only what is needed goes to Anthropic, with your key; CVForge receives nothing.',
+    'Where your data goes: it stays in your browser; only what is needed goes to Anthropic, with your key; Rumbo receives nothing.',
   'privacy.flow.you': 'Your browser',
   'privacy.flow.youBody': 'Your experience, applications, CVs and key. This is the only copy.',
   'privacy.flow.toAnthropic': 'Only to analyse and write, with your key',
   'privacy.flow.anthropic': 'Anthropic',
   'privacy.flow.anthropicBody':
     "Reads it to answer. Doesn't train on it; deletes it within 30 days.",
-  'privacy.flow.us': 'CVForge',
+  'privacy.flow.us': 'Rumbo',
   'privacy.flow.usBody':
     'No accounts, stores nothing, only counts anonymous visits to the welcome page. Only the free trial passes your calls through it, untouched.',
   'privacy.group.stays': 'What stays with you',
   'privacy.group.leaves': 'What leaves, and where it goes',
   'privacy.group.trust': "What isn't there, and what you trust",
   'privacy.lede':
-    'CVForge has no accounts, and nothing of yours is stored on a server of ours. This is what happens to your data, no fine print.',
+    'Rumbo has no accounts, and nothing of yours is stored on a server of ours. This is what happens to your data, no fine print.',
   'privacy.more': 'More detail',
   'privacy.where.title': 'Where it is kept',
   'privacy.where.short': 'Only in this browser, on this device. We keep no copy.',
@@ -1523,7 +1522,7 @@ const en = {
   'privacy.device.title': 'Who else can see it',
   'privacy.device.short': 'Anyone who uses this browser, unless you set a password.',
   'privacy.device.body':
-    'Without a password, anyone using this browser on this device can open CVForge and see everything, including your key. In Settings you can protect it with a password: your data and key are then stored encrypted (AES-256) and open only when you type it. If you forget it, nobody can recover them.',
+    'Without a password, anyone using this browser on this device can open Rumbo and see everything, including your key. In Settings you can protect it with a password: your data and key are then stored encrypted (AES-256) and open only when you type it. If you forget it, nobody can recover them.',
   'privacy.erase.title': 'Erasing everything',
   'privacy.erase.short': 'One button in Settings, whenever you want.',
   'privacy.erase.body':
@@ -1532,13 +1531,13 @@ const en = {
   'privacy.extension.short':
     'It reads a LinkedIn posting when you ask, and follows the one on screen only while its panel is open.',
   'privacy.extension.body':
-    'It only works on LinkedIn and CVForge. It reads a posting when you press Analyse and hands it to CVForge in its side panel; while that panel is open, it follows the job you open next so the panel can show it. It keeps postings in memory only while the tab is open and sends nothing to any server.',
+    'It only works on LinkedIn and Rumbo. It reads a posting when you press Analyse and hands it to Rumbo in its side panel; while that panel is open, it follows the job you open next so the panel can show it. It keeps postings in memory only while the tab is open and sends nothing to any server.',
   'privacy.updated': 'Updated {date}.',
   'privacy.link': 'How your privacy is protected',
   'web.build.group': 'This version',
   'web.build.title': 'Public code',
   'web.build.hint':
-    'CVForge is built from public code, so anyone can check that what runs here is that code.',
+    'Rumbo is built from public code, so anyone can check that what runs here is that code.',
   'web.build.details': 'Details for checking it',
   'web.build.commit': 'Version',
   'web.build.dirty': 'Unpublished changes',
@@ -1546,7 +1545,7 @@ const en = {
   'web.build.see': 'See the code for this version',
   'web.build.none': 'This copy has no build receipt (a local test).',
   'web.lock.unlockTitle': 'Your data is protected.',
-  'web.lock.unlockLede': 'Type your password to open CVForge in this browser.',
+  'web.lock.unlockLede': 'Type your password to open Rumbo in this browser.',
   'web.lock.password': 'Password',
   'web.lock.open': 'Open',
   'web.lock.opening': 'Opening…',
@@ -1582,11 +1581,11 @@ const en = {
     'Your experience, applications, CVs and Anthropic key are removed from this device. Export a copy first if you want one.',
   'web.erase.ask': 'Erase everything…',
   'web.erase.warning':
-    'This deletes everything CVForge keeps in this browser, including your key. It cannot be undone.',
+    'This deletes everything Rumbo keeps in this browser, including your key. It cannot be undone.',
   'web.erase.confirm': 'Yes, erase everything',
   'web.erase.cancel': 'Cancel',
   'web.erase.busy': 'Erasing…',
-  'web.erase.failed': 'Could not erase everything. Close other CVForge tabs and try again.',
+  'web.erase.failed': 'Could not erase everything. Close other Rumbo tabs and try again.',
   'web.data.pick': 'Choose a file',
   'web.data.pickAnother': 'Choose another',
   'web.data.exportTitle': 'Export your data',
@@ -1603,11 +1602,11 @@ const en = {
   'web.data.importFailed': 'The file could not be read.',
   'web.data.problem.busy':
     'An analysis is still running. Bring in the copy once it finishes, so what it cost is saved. Nothing was changed.',
-  'web.data.problem.not-a-database': 'That file is not a CVForge copy.',
+  'web.data.problem.not-a-database': 'That file is not a Rumbo copy.',
   'web.data.problem.corrupt': 'That copy is damaged. Nothing was changed.',
-  'web.data.problem.not-cvforge': "That database isn't from CVForge. Nothing was changed.",
+  'web.data.problem.not-cvforge': "That database isn't from Rumbo. Nothing was changed.",
   'web.data.problem.database-too-new':
-    'That copy comes from a newer CVForge. Reload this page to update, then try again.',
+    'That copy comes from a newer Rumbo. Reload this page to update, then try again.',
   'web.data.storage': 'Storage',
   'web.settings.lede': 'Everything lives in this browser. The key goes only to Anthropic.',
   'web.settings.ledeTrial':
@@ -1615,13 +1614,13 @@ const en = {
   'web.data.saveCopy': 'Save a copy',
   'web.colophon': 'Printed by hand, in your browser.',
   'web.db.opening': 'Opening your data…',
-  'web.db.busy': 'CVForge is open in another tab. Your data can only be open in one at a time.',
+  'web.db.busy': 'Rumbo is open in another tab. Your data can only be open in one at a time.',
   'web.db.takeOver': 'Use it here',
-  'web.db.moved': 'CVForge moved to another tab.',
+  'web.db.moved': 'Rumbo moved to another tab.',
   'web.db.unsupported':
-    'This browser cannot keep CVForge’s data. Use a current Chrome, Edge, Safari or Firefox.',
+    'This browser cannot keep Rumbo’s data. Use a current Chrome, Edge, Safari or Firefox.',
   'web.db.refused':
-    "This window doesn't let CVForge keep your data. That happens in private browsing and in some browsers inside apps. Copy the address and open it in Safari or Chrome.",
+    "This window doesn't let Rumbo keep your data. That happens in private browsing and in some browsers inside apps. Copy the address and open it in Safari or Chrome.",
   'web.db.refusedTitle': 'Open it in a normal window',
   'web.db.copyLink': 'Copy the address',
   'web.db.copied': 'Copied',
@@ -1809,7 +1808,7 @@ const es: Record<MessageKey, string> = {
     'Tu cuenta de Anthropic se quedó sin créditos. Agrega más en console.anthropic.com y vuelve a intentarlo. Tu texto sigue aquí.',
   'error.timeout': 'Tardó demasiado en responder. Vuelve a intentarlo. Tu texto sigue aquí.',
   'error.invalid-output':
-    'La respuesta llegó con un formato inesperado. Vuelve a intentarlo. Si se repite, es un error de CVForge.',
+    'La respuesta llegó con un formato inesperado. Vuelve a intentarlo. Si se repite, es un error de Rumbo.',
   'error.unknown': 'Algo falló al conectar con Anthropic.',
   'error.trial-ended':
     'Tu prueba gratis se terminó. Para seguir, agrega tu propia clave en Ajustes: toma unos 5 minutos y todo lo tuyo sigue aquí.',
@@ -1899,7 +1898,7 @@ const es: Record<MessageKey, string> = {
   'push.remove': 'quitar',
   'push.unnamed': 'Dispositivo sin nombre',
   'push.enabled': 'Las notificaciones están activas en este dispositivo.',
-  'push.denied': 'Las notificaciones de CVForge están bloqueadas en los ajustes del navegador.',
+  'push.denied': 'Las notificaciones de Rumbo están bloqueadas en los ajustes del navegador.',
   'push.failed': 'No funcionó. Inténtalo de nuevo.',
   'push.testSent': 'Prueba enviada.',
   'push.testFailed': 'Ningún dispositivo recibió la prueba.',
@@ -1994,11 +1993,11 @@ const es: Record<MessageKey, string> = {
   'start.keyEyebrow': 'Paso 1 de 3 · unos 5 minutos',
   'start.keyTitle': 'Primero, tu clave de IA.',
   'start.keyLede':
-    'CVForge usa Claude, la IA de Anthropic, para leer vacantes y escribir tus CV. Con una clave tuya pagas solo lo que usas, directo a Anthropic: unos $0.04 USD por vacante. La clave se queda en este dispositivo.',
+    'Rumbo usa Claude, la IA de Anthropic, para leer vacantes y escribir tus CV. Con una clave tuya pagas solo lo que usas, directo a Anthropic: unos $0.04 USD por vacante. La clave se queda en este dispositivo.',
   'start.trialTitle': 'Pruébalo gratis.',
   'start.trialTitleEnd': 'Con tu propio CV.',
   'start.trialLede':
-    'CVForge lee tu CV, analiza una vacante y te arma un CV a su medida. Esta primera vez va por nuestra cuenta; para seguir después, usas tu propia clave de IA.',
+    'Rumbo lee tu CV, analiza una vacante y te arma un CV a su medida. Esta primera vez va por nuestra cuenta; para seguir después, usas tu propia clave de IA.',
   'trial.cta': 'Probar gratis con mi CV',
   'trial.starting': 'Empezando…',
   'trial.note':
@@ -2011,13 +2010,13 @@ const es: Record<MessageKey, string> = {
   'start.lookTitle': '¿Vale la pena postularte?',
   'start.lookTitleEnd': 'Lo sabrás en un minuto.',
   'start.lookLede':
-    'Pega una vacante y CVForge la compara con tu experiencia real: si vale la pena, qué cumples y qué te falta. Nunca inventa nada de ti, y tus datos se quedan en tu navegador.',
+    'Pega una vacante y Rumbo la compara con tu experiencia real: si vale la pena, qué cumples y qué te falta. Nunca inventa nada de ti, y tus datos se quedan en tu navegador.',
   'start.lookCta': 'Probarlo con mi CV',
   'start.lookCost':
     'Gratis. Solo pagas la IA que uses, unos centavos por vacante, directo a Anthropic.',
   'start.lookExample': 'Míralo con un ejemplo',
   'start.lookWho':
-    'Lucas, un ejemplo inventado, busca trabajo de marketing en Ciudad de México. Estas son las respuestas reales que CVForge dio a tres vacantes.',
+    'Lucas, un ejemplo inventado, busca trabajo de marketing en Ciudad de México. Estas son las respuestas reales que Rumbo dio a tres vacantes.',
   'start.back': '← Volver al ejemplo',
   'start.privacy': 'Cómo se cuida tu privacidad',
   'start.importEyebrow': 'Paso 2 de 3',
@@ -2025,7 +2024,7 @@ const es: Record<MessageKey, string> = {
   'start.tryLede': 'Listo. Trae una vacante que te interese, o prueba con la de ejemplo de abajo.',
   'settings.page.title': 'Ajustes',
   'settings.page.eyebrow': 'Tu clave y tus datos',
-  'settings.page.lede': 'Lo que CVForge necesita para funcionar, y dónde vive lo tuyo.',
+  'settings.page.lede': 'Lo que Rumbo necesita para funcionar, y dónde vive lo tuyo.',
   'settings.group.status': 'Cómo está todo',
   'settings.group.key': 'Tu clave',
   'settings.group.look': 'Idioma y vibración',
@@ -2035,7 +2034,7 @@ const es: Record<MessageKey, string> = {
   'settings.group.keyMissingLede': 'Sin ella no se puede analizar nada. Solo se envía a Anthropic.',
   'settings.trial.title': 'Estás en la prueba gratis',
   'settings.trial.lede':
-    'Esta vez paga CVForge. Cuando se acabe, agrega aquí tu clave y sigues donde ibas.',
+    'Esta vez paga Rumbo. Cuando se acabe, agrega aquí tu clave y sigues donde ibas.',
   'settings.trial.left': 'Te queda cerca del {pct}% de tu prueba.',
   'settings.trial.leftAll': 'Te queda casi toda tu prueba.',
   'settings.trial.endedLede':
@@ -2051,7 +2050,7 @@ const es: Record<MessageKey, string> = {
   'settings.status.backupOn': 'Se hace una copia cada día. La última fue el {date}.',
   'settings.status.backupNone': 'Aún no hay copia automática. La primera se hace en unos minutos.',
   'settings.lede':
-    'CVForge solo habla con Anthropic, con una clave que es tuya. La clave se queda en esta computadora y solo tu usuario puede leerla. Trátala como una contraseña.',
+    'Rumbo solo habla con Anthropic, con una clave que es tuya. La clave se queda en esta computadora y solo tu usuario puede leerla. Trátala como una contraseña.',
   'settings.envManaged':
     'Hay una clave en el entorno (ANTHROPIC_API_KEY). Tiene prioridad sobre lo que guardes aquí.',
   'settings.keyLabel': 'Clave de Anthropic',
@@ -2088,9 +2087,9 @@ const es: Record<MessageKey, string> = {
   'nav.skip': 'Saltar al contenido',
   'nav.quitFailed': 'no se pudo apagar, reintenta',
   'nav.update': 'v{v} disponible',
-  'shutdown.title': 'CVForge está apagado',
+  'shutdown.title': 'Rumbo está apagado',
   'shutdown.body':
-    'Todo está guardado. Puedes cerrar esta pestaña. Para volver, haz doble clic en CVForge.',
+    'Todo está guardado. Puedes cerrar esta pestaña. Para volver, haz doble clic en Rumbo.',
   'settings.saving': 'Verificando con Anthropic…',
   'settings.key.show': 'Mostrar',
   'settings.key.paste': 'Pegar mi clave',
@@ -2178,10 +2177,10 @@ const es: Record<MessageKey, string> = {
   'error.demo-miss':
     'La demo solo analiza las vacantes de ejemplo de arriba. La versión completa analiza cualquier vacante que pegues.',
   'error.not-sqlite':
-    'Ese archivo no es una base de datos. Elige el archivo que descargaste como respaldo de CVForge.',
-  'error.not-a-cvforge-backup': 'Ese archivo de base de datos no es un respaldo de CVForge.',
+    'Ese archivo no es una base de datos. Elige el archivo que descargaste como respaldo de Rumbo.',
+  'error.not-a-cvforge-backup': 'Ese archivo de base de datos no es un respaldo de Rumbo.',
   'error.backup-too-new':
-    'Ese respaldo lo hizo una versión más nueva de CVForge y esta versión lo leería mal. Actualiza CVForge primero y luego restáuralo.',
+    'Ese respaldo lo hizo una versión más nueva de Rumbo y esta versión lo leería mal. Actualiza Rumbo primero y luego restáuralo.',
   'error.forbidden': 'Bloqueado por seguridad. Recarga la página e intenta de nuevo.',
   'demo.banner':
     'Demo con datos ficticios y resultados generados de antemano. La versión completa corre en tu computadora, con tu propia clave.',
@@ -2294,7 +2293,7 @@ const es: Record<MessageKey, string> = {
   'verdictBand.see': 'Ver el análisis',
   'today.seeAll': 'Ver todas',
   'today.shotsHint':
-    'En LinkedIn, toma capturas de la vacante y compártelas con CVForge. Aparecen aquí solas.',
+    'En LinkedIn, toma capturas de la vacante y compártelas con Rumbo. Aparecen aquí solas.',
   'home.ask': '¿Vale la pena esa vacante? Tráela y lo sabrás en medio minuto.',
   'today.unsent': 'Documentos listos. ¿Ya la enviaste?',
   'today.decide': 'Vale la pena y no has decidido. Decide mientras siga abierta.',
@@ -2394,7 +2393,7 @@ const es: Record<MessageKey, string> = {
   'coverage.aria': '{strong} de {total} obligatorios bien respaldados por tu experiencia',
 
   // ---- evidence ----
-  'evidence.lede': 'Todo lo que CVForge puede decir de ti sale de aquí. Nada más.',
+  'evidence.lede': 'Todo lo que Rumbo puede decir de ti sale de aquí. Nada más.',
   'evidence.eyebrow': 'Tu historial',
   'evidence.save.saving': 'guardando',
   'evidence.save.saved': 'guardado',
@@ -2411,9 +2410,9 @@ const es: Record<MessageKey, string> = {
   'evidence.orphans.lede':
     'Se guardaron en puestos que ya no están en tu perfil. Volver a importar un CV puede quitar un puesto. Siguen contando en el análisis: consérvalas y edítalas, o borra lo que ya no aplique.',
   'evidence.nudge.stub':
-    'Aún son las líneas de tu CV. Responde unas preguntas y CVForge agrega lo que no cupo.',
+    'Aún son las líneas de tu CV. Responde unas preguntas y Rumbo agrega lo que no cupo.',
   'evidence.nudge.empty':
-    'Aún no hay nada aquí. Responde unas preguntas y CVForge escribe lo que hiciste: solo lo que tú cuentes, nada inventado.',
+    'Aún no hay nada aquí. Responde unas preguntas y Rumbo escribe lo que hiciste: solo lo que tú cuentes, nada inventado.',
   'evidence.addManual': 'Agregar una entrada',
   'evidence.showing.unquantified': 'Solo los logros sin cifra',
   'evidence.showing.untagged': 'Solo las entradas sin etiquetas',
@@ -2582,7 +2581,7 @@ const es: Record<MessageKey, string> = {
   'import.eyebrow': 'Importar',
   'import.title': 'Trae tu CV',
   'import.lede':
-    'CVForge lee tus puestos, fechas y lo que escribiste. Nada se guarda hasta que lo revises.',
+    'Rumbo lee tus puestos, fechas y lo que escribiste. Nada se guarda hasta que lo revises.',
   'import.placeholder': 'Pega el texto completo de tu CV…',
   'import.aria': 'Texto del CV',
   'import.drop': 'Suelta tu CV aquí',
@@ -2631,7 +2630,7 @@ const es: Record<MessageKey, string> = {
   'import.skeleton': 'Estructura',
   'import.roles': '{n} puestos',
   'import.lede2':
-    'Son las palabras de tu CV, tal cual. Son un punto de partida, no la versión final. Después amplía cada puesto y CVForge te preguntará lo que no cupo en la página.',
+    'Son las palabras de tu CV, tal cual. Son un punto de partida, no la versión final. Después amplía cada puesto y Rumbo te preguntará lo que no cupo en la página.',
   'import.credentials': 'También en este CV',
   'import.credentials.lede':
     'Se guarda con tu perfil, pero aquí no hay nada que ampliar. Si algo está mal, corrígelo en tu CV original y vuelve a importarlo.',
@@ -2648,7 +2647,7 @@ const es: Record<MessageKey, string> = {
   'pipeline.eyebrow': 'Postulaciones',
   'pipeline.empty.title': 'Aquí van a vivir tus postulaciones',
   'pipeline.empty.lede':
-    'Pega la primera vacante que te llame la atención. Antes de que escribas nada, CVForge te dice si vale tu tiempo.',
+    'Pega la primera vacante que te llame la atención. Antes de que escribas nada, Rumbo te dice si vale tu tiempo.',
   'pipeline.worth.one': '{n} vale la pena',
   'pipeline.worth.other': '{n} valen la pena',
   'pipeline.none': 'Nada abierto que valga la pena',
@@ -2689,7 +2688,7 @@ const es: Record<MessageKey, string> = {
   'story.why': 'Ver por qué',
   'story.gaps': 'Lo que te falta',
   'story.gapsLede':
-    'Solo cuenta lo que de verdad hiciste. Lo que no tengas se queda fuera: CVForge nunca inventa.',
+    'Solo cuenta lo que de verdad hiciste. Lo que no tengas se queda fuera: Rumbo nunca inventa.',
   'story.cv': 'Documentos para {company}',
   'story.cvPlain': 'Documentos para esta vacante',
   'story.send': '¿Ya la enviaste?',
@@ -2818,7 +2817,7 @@ const es: Record<MessageKey, string> = {
   'drive.error.denied': 'Google no dio acceso. Inténtalo de nuevo y elige Permitir.',
   'drive.error.busy': 'Hay un paso de pago en curso. Sincroniza cuando termine.',
   'drive.error.network': 'No se pudo llegar a tu Drive. Revisa tu conexión e inténtalo de nuevo.',
-  'drive.return.done': 'Volviendo a CVForge…',
+  'drive.return.done': 'Volviendo a Rumbo…',
   'web.backup.bodyDrive':
     'Conecta tu Google Drive para protegerlos y verlos en tu teléfono y tu computadora. O guarda una copia como archivo.',
   'web.backup.title': 'Tus datos viven solo en este navegador',
@@ -2829,7 +2828,7 @@ const es: Record<MessageKey, string> = {
   'web.backup.saved':
     'Copia guardada en tus descargas. Para abrirla en otro dispositivo: Ajustes, Importar.',
   'prep.wait.note':
-    'Suele tardar de 3 a 5 minutos. Puedes moverte por CVForge mientras tanto: se guarda sola al terminar.',
+    'Suele tardar de 3 a 5 minutos. Puedes moverte por Rumbo mientras tanto: se guarda sola al terminar.',
   'prep.cv.asks': 'Te pueden preguntar:',
   'prep.questions.storiesGroup': 'Tus historias',
   'prep.beat.missing.situation': 'cuál era la situación',
@@ -3021,8 +3020,7 @@ const es: Record<MessageKey, string> = {
   'studio.flag.reviewed': 'Revisado',
   'studio.reviewedCount': '{r}/{n} revisadas',
   'studio.failed': 'No se pudo escribir el CV. No se guardó nada. Inténtalo de nuevo.',
-  'studio.downloadFailed':
-    'Falló la descarga. Revisa que CVForge siga abierto e inténtalo de nuevo.',
+  'studio.downloadFailed': 'Falló la descarga. Revisa que Rumbo siga abierto e inténtalo de nuevo.',
   'studio.printHint':
     'Elige «Guardar como PDF» como destino y desactiva «Encabezados y pies de página». El navegador recuerda ambos.',
   'studio.pdfPage': 'Página {n} de {total}',
@@ -3034,32 +3032,32 @@ const es: Record<MessageKey, string> = {
   'share.ledeReady':
     'Ya está todo aquí. Pulsa Analizar y en menos de un minuto sabrás si vale la pena, qué cumples y qué te falta.',
   'share.setupFirst':
-    'Para analizar esta vacante, CVForge necesita primero tu clave de IA y tu CV. Son unos 5 minutos, una sola vez.',
-  'share.setupCta': 'Configurar CVForge',
+    'Para analizar esta vacante, Rumbo necesita primero tu clave de IA y tu CV. Son unos 5 minutos, una sola vez.',
+  'share.setupCta': 'Configurar Rumbo',
   'waysIn.title': 'Trae vacantes desde donde buscas',
   'waysIn.extension.title': 'Analiza directo desde LinkedIn',
   'waysIn.extension.body':
-    'Con la extensión de CVForge para Chrome, un botón junto al título de cada vacante la trae aquí, lista para analizar.',
-  'waysIn.extension.step1': 'Agrega CVForge a Chrome.',
+    'Con la extensión de Rumbo para Chrome, un botón junto al título de cada vacante la trae aquí, lista para analizar.',
+  'waysIn.extension.step1': 'Agrega Rumbo a Chrome.',
   'waysIn.extension.step2': 'Abre una vacante en LinkedIn.',
-  'waysIn.extension.step3': 'Pulsa «Analizar en CVForge» junto al título.',
+  'waysIn.extension.step3': 'Pulsa «Analizar en Rumbo» junto al título.',
   'waysIn.extension.add': 'Agregar a Chrome',
   'waysIn.extension.soon': 'Muy pronto en Chrome Web Store',
   'waysIn.phone.title': 'Compártele vacantes desde tu teléfono',
   'waysIn.phone.body':
-    'Instala CVForge y aparecerá en el menú Compartir de tu teléfono: desde LinkedIn o cualquier app, comparte la vacante (o capturas) y se abre aquí, lista.',
-  'waysIn.phone.step1': 'Instala CVForge en tu teléfono.',
+    'Instala Rumbo y aparecerá en el menú Compartir de tu teléfono: desde LinkedIn o cualquier app, comparte la vacante (o capturas) y se abre aquí, lista.',
+  'waysIn.phone.step1': 'Instala Rumbo en tu teléfono.',
   'waysIn.phone.step2': 'En LinkedIn, abre una vacante y toca Compartir.',
-  'waysIn.phone.step3': 'Elige CVForge.',
-  'waysIn.phone.install': 'Instalar CVForge',
+  'waysIn.phone.step3': 'Elige Rumbo.',
+  'waysIn.phone.install': 'Instalar Rumbo',
   'waysIn.phone.manual': 'En el menú de Chrome (⋮), toca «Instalar app».',
-  'waysIn.ios.title': 'Ten CVForge en tu teléfono',
+  'waysIn.ios.title': 'Ten Rumbo en tu teléfono',
   'waysIn.ios.body':
     'En Safari, toca Compartir y luego «Agregar a inicio». Para analizar una vacante, copia su texto y pégalo en Analizar.',
   'waysIn.dismiss': 'Ahora no',
   'waysIn.settings': 'Formas de traer vacantes',
   'waysIn.settingsLede':
-    'Desde tu computadora, la extensión de Chrome. Desde tu teléfono, instala CVForge y compártele vacantes.',
+    'Desde tu computadora, la extensión de Chrome. Desde tu teléfono, instala Rumbo y compártele vacantes.',
   'share.titleShared': 'Analiza esta vacante',
   'share.noReader': 'Esta versión no lee enlaces de LinkedIn. Pega abajo el texto de la vacante.',
   'share.fetchFailed':
@@ -3201,7 +3199,7 @@ const es: Record<MessageKey, string> = {
   'studio.previewFirstPage': 'Ver solo la primera página',
   'studio.previewTitle': 'Vista previa del CV',
   'web.job.keepOpen':
-    'Trabajando. Deja CVForge abierto hasta que termine. Si sales de la página, puede detenerse.',
+    'Trabajando. Deja Rumbo abierto hasta que termine. Si sales de la página, puede detenerse.',
   'web.job.interrupted':
     'Un paso de pago se cortó al cerrarse la página ({n}). No hay forma de saber cuánto costó. Vuelve a correrlo cuando quieras.',
   'web.job.unknownTitle': 'Llamadas con costo desconocido',
@@ -3225,20 +3223,20 @@ const es: Record<MessageKey, string> = {
   'privacy.title': 'Tu privacidad',
   'privacy.eyebrow': 'Lo que pasa con tus datos',
   'privacy.flow.aria':
-    'A dónde van tus datos: se quedan en tu navegador; solo lo necesario va a Anthropic, con tu clave; CVForge no recibe nada.',
+    'A dónde van tus datos: se quedan en tu navegador; solo lo necesario va a Anthropic, con tu clave; Rumbo no recibe nada.',
   'privacy.flow.you': 'Tu navegador',
   'privacy.flow.youBody': 'Tu experiencia, postulaciones, CVs y clave. Es la única copia.',
   'privacy.flow.toAnthropic': 'Solo para analizar y escribir, con tu clave',
   'privacy.flow.anthropic': 'Anthropic',
   'privacy.flow.anthropicBody': 'Lo lee para responder. No entrena con ello; lo borra en 30 días.',
-  'privacy.flow.us': 'CVForge',
+  'privacy.flow.us': 'Rumbo',
   'privacy.flow.usBody':
     'Sin cuentas, no guarda nada, solo cuenta visitas anónimas a la página de bienvenida. Solo la prueba gratis pasa tus llamadas por ahí, sin tocarlas.',
   'privacy.group.stays': 'Lo que se queda contigo',
   'privacy.group.leaves': 'Lo que sale, y a dónde va',
   'privacy.group.trust': 'Lo que no hay, y en qué confías',
   'privacy.lede':
-    'CVForge no tiene cuentas, y nada tuyo se guarda en un servidor nuestro. Esto es lo que pasa con tus datos, sin letra chiquita.',
+    'Rumbo no tiene cuentas, y nada tuyo se guarda en un servidor nuestro. Esto es lo que pasa con tus datos, sin letra chiquita.',
   'privacy.more': 'Más detalle',
   'privacy.where.title': 'Dónde se guardan',
   'privacy.where.short': 'Solo en este navegador, en este dispositivo. No tenemos copia.',
@@ -3278,7 +3276,7 @@ const es: Record<MessageKey, string> = {
   'privacy.device.title': 'Quién más puede verlo',
   'privacy.device.short': 'Cualquiera que use este navegador, a menos que pongas una contraseña.',
   'privacy.device.body':
-    'Sin contraseña, cualquier persona que use este navegador en este dispositivo puede abrir CVForge y ver todo, incluida tu clave. En Ajustes puedes protegerlo con una contraseña: así tus datos y tu clave se guardan cifrados (AES-256) y solo se abren cuando la escribes. Si la olvidas, nadie puede recuperarlos.',
+    'Sin contraseña, cualquier persona que use este navegador en este dispositivo puede abrir Rumbo y ver todo, incluida tu clave. En Ajustes puedes protegerlo con una contraseña: así tus datos y tu clave se guardan cifrados (AES-256) y solo se abren cuando la escribes. Si la olvidas, nadie puede recuperarlos.',
   'privacy.erase.title': 'Borrar todo',
   'privacy.erase.short': 'Con un botón en Ajustes, cuando quieras.',
   'privacy.erase.body':
@@ -3287,13 +3285,13 @@ const es: Record<MessageKey, string> = {
   'privacy.extension.short':
     'Lee una vacante de LinkedIn cuando se lo pides, y sigue la que tienes en pantalla solo mientras su panel está abierto.',
   'privacy.extension.body':
-    'Solo actúa en LinkedIn y en CVForge. Lee una vacante cuando presionas Analizar y se la pasa a CVForge en su panel lateral; mientras ese panel está abierto, sigue la vacante que abras después para mostrarla. Guarda las vacantes en memoria solo mientras la pestaña está abierta y no envía nada a ningún servidor.',
+    'Solo actúa en LinkedIn y en Rumbo. Lee una vacante cuando presionas Analizar y se la pasa a Rumbo en su panel lateral; mientras ese panel está abierto, sigue la vacante que abras después para mostrarla. Guarda las vacantes en memoria solo mientras la pestaña está abierta y no envía nada a ningún servidor.',
   'privacy.updated': 'Actualizado el {date}.',
   'privacy.link': 'Cómo se cuida tu privacidad',
   'web.build.group': 'Esta versión',
   'web.build.title': 'Código público',
   'web.build.hint':
-    'CVForge se construye con código público, así que cualquiera puede comprobar que lo que corre aquí es ese código.',
+    'Rumbo se construye con código público, así que cualquiera puede comprobar que lo que corre aquí es ese código.',
   'web.build.details': 'Datos para comprobarlo',
   'web.build.commit': 'Versión',
   'web.build.dirty': 'Con cambios sin publicar',
@@ -3301,7 +3299,7 @@ const es: Record<MessageKey, string> = {
   'web.build.see': 'Ver el código de esta versión',
   'web.build.none': 'Esta copia no trae recibo de construcción (una prueba local).',
   'web.lock.unlockTitle': 'Tus datos están protegidos.',
-  'web.lock.unlockLede': 'Escribe tu contraseña para abrir CVForge en este navegador.',
+  'web.lock.unlockLede': 'Escribe tu contraseña para abrir Rumbo en este navegador.',
   'web.lock.password': 'Contraseña',
   'web.lock.open': 'Abrir',
   'web.lock.opening': 'Abriendo…',
@@ -3338,12 +3336,12 @@ const es: Record<MessageKey, string> = {
     'Tu experiencia, postulaciones, CV y clave de Anthropic se borran de este dispositivo. Exporta una copia antes si la quieres.',
   'web.erase.ask': 'Borrar todo…',
   'web.erase.warning':
-    'Esto borra todo lo que CVForge guarda en este navegador, incluida tu clave. No se puede deshacer.',
+    'Esto borra todo lo que Rumbo guarda en este navegador, incluida tu clave. No se puede deshacer.',
   'web.erase.confirm': 'Sí, borrar todo',
   'web.erase.cancel': 'Cancelar',
   'web.erase.busy': 'Borrando…',
   'web.erase.failed':
-    'No se pudo borrar todo. Cierra otras pestañas de CVForge e inténtalo de nuevo.',
+    'No se pudo borrar todo. Cierra otras pestañas de Rumbo e inténtalo de nuevo.',
   'web.data.pick': 'Elegir archivo',
   'web.data.pickAnother': 'Elegir otro',
   'web.data.exportTitle': 'Exporta tus datos',
@@ -3360,11 +3358,11 @@ const es: Record<MessageKey, string> = {
   'web.data.importFailed': 'No se pudo leer el archivo.',
   'web.data.problem.busy':
     'Todavía hay un análisis en curso. Trae la copia cuando termine, para que se guarde lo que costó. No se cambió nada.',
-  'web.data.problem.not-a-database': 'Ese archivo no es una copia de CVForge.',
+  'web.data.problem.not-a-database': 'Ese archivo no es una copia de Rumbo.',
   'web.data.problem.corrupt': 'Esa copia está dañada. No se cambió nada.',
-  'web.data.problem.not-cvforge': 'Esa base de datos no es de CVForge. No se cambió nada.',
+  'web.data.problem.not-cvforge': 'Esa base de datos no es de Rumbo. No se cambió nada.',
   'web.data.problem.database-too-new':
-    'Esa copia viene de un CVForge más nuevo. Recarga esta página para actualizar y vuelve a intentarlo.',
+    'Esa copia viene de un Rumbo más nuevo. Recarga esta página para actualizar y vuelve a intentarlo.',
   'web.data.storage': 'Almacenamiento',
   'web.settings.lede': 'Todo vive en este navegador. La clave va solo a Anthropic.',
   'web.settings.ledeTrial':
@@ -3373,13 +3371,13 @@ const es: Record<MessageKey, string> = {
   'web.colophon': 'Impreso a mano, en tu navegador.',
   'web.db.opening': 'Abriendo tus datos…',
   'web.db.busy':
-    'CVForge está abierto en otra pestaña. Tus datos solo pueden estar abiertos en una a la vez.',
+    'Rumbo está abierto en otra pestaña. Tus datos solo pueden estar abiertos en una a la vez.',
   'web.db.takeOver': 'Usarlo aquí',
-  'web.db.moved': 'CVForge pasó a otra pestaña.',
+  'web.db.moved': 'Rumbo pasó a otra pestaña.',
   'web.db.unsupported':
-    'Este navegador no puede guardar los datos de CVForge. Usa un Chrome, Edge, Safari o Firefox actual.',
+    'Este navegador no puede guardar los datos de Rumbo. Usa un Chrome, Edge, Safari o Firefox actual.',
   'web.db.refused':
-    'Esta ventana no deja que CVForge guarde tus datos. Pasa en la navegación privada y en algunos navegadores dentro de apps. Copia la dirección y ábrela en Safari o Chrome.',
+    'Esta ventana no deja que Rumbo guarde tus datos. Pasa en la navegación privada y en algunos navegadores dentro de apps. Copia la dirección y ábrela en Safari o Chrome.',
   'web.db.refusedTitle': 'Ábrelo en una ventana normal',
   'web.db.copyLink': 'Copiar la dirección',
   'web.db.copied': 'Copiada',

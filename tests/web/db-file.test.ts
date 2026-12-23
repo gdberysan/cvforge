@@ -10,18 +10,18 @@ const newest = Math.max(...MIGRATIONS.map((m) => m.folderMillis))
 const fresh = () => new sqlite3.oo1.DB(':memory:')
 
 describe('judging an import', () => {
-  it('accepts a migrated CVForge database', () => {
+  it('accepts a migrated Rumbo database', () => {
     const { shim } = openWasmDb(fresh(), sqlite3.capi)
     expect(judgeCandidate(shim, newest)).toBeNull()
   })
 
-  it('refuses a database that is not CVForge’s', () => {
+  it('refuses a database that is not Rumbo’s', () => {
     const other = new ShimDatabase(fresh(), sqlite3.capi)
     other.exec('create table notes(id integer)')
     expect(judgeCandidate(other, newest)).toBe('not-cvforge')
   })
 
-  it('refuses one written by a newer CVForge', () => {
+  it('refuses one written by a newer Rumbo', () => {
     const { shim } = openWasmDb(fresh(), sqlite3.capi)
     shim
       .prepare('insert into __drizzle_migrations (hash, created_at) values (?, ?)')

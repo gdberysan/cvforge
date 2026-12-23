@@ -142,7 +142,7 @@ async function renderOne(html: string): Promise<Buffer> {
     } else {
       await page.close().catch(() => undefined)
       globalForPdf.__cvforgePdfIdle = setTimeout(() => void closeBrowser(), IDLE_CLOSE_MS)
-      // Never what keeps the process alive: quitting CVForge must not wait a minute.
+      // Never what keeps the process alive: quitting Rumbo must not wait a minute.
       globalForPdf.__cvforgePdfIdle.unref?.()
     }
   }

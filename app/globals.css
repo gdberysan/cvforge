@@ -84,7 +84,7 @@
   }
 }
 
-/* FRIENDLY:BEGIN — the one look (redesign 2026-11-21, mockup "CVForge —
+/* FRIENDLY:BEGIN — the one look (redesign 2026-11-21, mockup "Rumbo —
    new UX direction"). Light only: warm paper, white cards with soft depth,
    one modern sans, ink-black primary actions, amber as the warm accent.
    This block is the palette every component reads; there is no other
@@ -5867,7 +5867,7 @@ select.field {
 }
 
 /* Privacidad: where the data goes, drawn first. Your browser and
-   Anthropic joined by one labelled line; CVForge beneath, dashed and
+   Anthropic joined by one labelled line; Rumbo beneath, dashed and
    crossed out, because it receives nothing. */
 .data-flow {
   margin: 8px 0 0;

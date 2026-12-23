@@ -23,7 +23,7 @@ La **última release** publicada. No se hacen parches retroactivos.
 
 ## Modelo de amenaza, en corto
 
-CVForge es **una aplicación que corre en la máquina de quien la usa**, con su
+Rumbo es **una aplicación que corre en la máquina de quien la usa**, con su
 propia clave de Anthropic. No hay cuentas, ni telemetría, ni servidor nuestro
 en medio. La superficie:
 
@@ -85,7 +85,7 @@ The **latest release**. Earlier versions don't get backported patches.
 
 ## Threat model, briefly
 
-CVForge is **an app running on the user's own machine**, with their own
+Rumbo is **an app running on the user's own machine**, with their own
 Anthropic key. No accounts, no telemetry, no server of ours in between. In
 scope:
 

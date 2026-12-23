@@ -48,7 +48,7 @@ export async function POST(request: Request) {
   const check = validateBackup(bytes)
   if (!check.ok) {
     return NextResponse.json(
-      { error: 'That file is not a CVForge backup.', code: check.error },
+      { error: 'That file is not a Rumbo backup.', code: check.error },
       {
         status: 422,
       },

@@ -82,7 +82,7 @@ describe('service worker', () => {
     )
     const waits: Promise<unknown>[] = []
     handlers.push({
-      data: { json: () => ({ title: 'CVForge', body: 'B', url: '/settings', tag: 'test' }) },
+      data: { json: () => ({ title: 'Rumbo', body: 'B', url: '/settings', tag: 'test' }) },
       waitUntil: (p: Promise<unknown>) => waits.push(p),
     })
     await Promise.all(waits)

@@ -127,6 +127,6 @@ chrome.action.onClicked.addListener(async (tab) => {
     }
   } catch {
     // A page the extension may not read (chrome://, the store): the panel
-    // opens on CVForge with an empty box.
+    // opens on Rumbo with an empty box.
   }
 })

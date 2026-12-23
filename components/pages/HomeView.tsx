@@ -16,7 +16,7 @@ export type HomeSearch = { sample?: string; li?: string; find?: string }
 /**
  * One box, and what you paste into it is the only thing that changes.
  *
- * Before CVForge knows you, that is your CV. After, it is a job posting. Both
+ * Before Rumbo knows you, that is your CV. After, it is a job posting. Both
  * are the same gesture — paste, read, decide — so they are the same screen
  * rather than two destinations you have to choose between. Everything else in
  * the app is somewhere you go *from* an answer, never before one.

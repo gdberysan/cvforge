@@ -1,10 +1,10 @@
 import type { MetadataRoute } from 'next'
 
 /** The dark --surface-base (styles/korven/colors.css). */
-const BACKGROUND = '#0E131B'
+const BACKGROUND = '#F6F4EF'
 
 /**
- * Installs CVForge on the phone (Chrome makes it a WebAPK, which is what puts
+ * Installs Rumbo on the phone (Chrome makes it a WebAPK, which is what puts
  * it in Android's share menu). The share target lands on /share
  * (app/(app)/share/page.tsx).
  */
@@ -17,8 +17,8 @@ export default function manifest(): MetadataRoute.Manifest & {
 } {
   return {
     id: '/',
-    name: 'CVForge',
-    short_name: 'CVForge',
+    name: 'Rumbo',
+    short_name: 'Rumbo',
     start_url: '/',
     scope: '/',
     display: 'standalone',

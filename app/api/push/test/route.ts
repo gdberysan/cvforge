@@ -10,7 +10,7 @@ export async function POST() {
   try {
     const result = await notify(db, {
       kind: 'test',
-      title: 'CVForge',
+      title: 'Rumbo',
       body: t('push.testBody'),
       url: '/settings',
     })

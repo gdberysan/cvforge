@@ -12,8 +12,8 @@
  *
  *   cvforge-vX.Y.Z/
  *     LEEME.html               the product manual
- *     CVForge.app              macOS launcher (bundled runtime, no window)
- *     CVForge (Windows).vbs    Windows launcher (bundled runtime, hidden)
+ *     Rumbo.app              macOS launcher (bundled runtime, no window)
+ *     Rumbo (Windows).vbs    Windows launcher (bundled runtime, hidden)
  *     programa/
  *       servidor/              prebuilt standalone server (+static, public)
  *       node/                  pinned Node runtimes: mac-arm64/x64, win-x64
@@ -326,8 +326,8 @@ function playwrightCoreDirs(dir: string): string[] {
 // maintainer's, so it ships in personal builds only — never for sale.
 const TOP_LEVEL = [
   'LEEME.html',
-  'CVForge.app',
-  'CVForge (Windows).vbs',
+  'Rumbo.app',
+  'Rumbo (Windows).vbs',
   'programa',
   ...(personal ? ['codigo-fuente'] : []),
 ]
@@ -424,10 +424,10 @@ function stageAndZip(): void {
     mkdirSync(servidor, { recursive: true })
 
     cpSync('LEEME.html', path.join(root, 'LEEME.html'))
-    cpSync('packaging/CVForge (Windows).vbs', path.join(root, 'CVForge (Windows).vbs'))
-    cpSync('packaging/CVForge.app', path.join(root, 'CVForge.app'), { recursive: true })
+    cpSync('packaging/Rumbo (Windows).vbs', path.join(root, 'Rumbo (Windows).vbs'))
+    cpSync('packaging/Rumbo.app', path.join(root, 'Rumbo.app'), { recursive: true })
     // The bundle's version string follows the release, not the template.
-    const plist = path.join(root, 'CVForge.app', 'Contents', 'Info.plist')
+    const plist = path.join(root, 'Rumbo.app', 'Contents', 'Info.plist')
     writeFileSync(
       plist,
       readFileSync(plist, 'utf8').replace(
@@ -481,7 +481,7 @@ function stageAndZip(): void {
       // export CVFORGE_DISCOVER=1 so isDiscoverEnabled() is true at runtime
       // (nav shows discover, /discover serves instead of 404ing).
       inject(
-        path.join(root, 'CVForge.app', 'Contents', 'MacOS', 'CVForge'),
+        path.join(root, 'Rumbo.app', 'Contents', 'MacOS', 'Rumbo'),
         'HOSTNAME=127.0.0.1 PORT="$PORT" CVFORGE_DB_PATH="$ROOT/datos/cvforge.db"',
         'CVFORGE_DISCOVER=1 HOSTNAME=127.0.0.1 PORT="$PORT" CVFORGE_DB_PATH="$ROOT/datos/cvforge.db"',
       )
@@ -491,7 +491,7 @@ function stageAndZip(): void {
         'exec env CVFORGE_DISCOVER=1 HOSTNAME=127.0.0.1 PORT="$PORT" CVFORGE_DB_PATH="$ROOT/datos/cvforge.db" node server.js',
       )
       inject(
-        path.join(root, 'CVForge (Windows).vbs'),
+        path.join(root, 'Rumbo (Windows).vbs'),
         'env("CVFORGE_DB_PATH") = root & "\\datos\\cvforge.db"',
         'env("CVFORGE_DB_PATH") = root & "\\datos\\cvforge.db"\nenv("CVFORGE_DISCOVER") = "1"',
       )
@@ -503,7 +503,7 @@ function stageAndZip(): void {
       cpSync(path.join(cacheDir, rt.dir, rt.bin), path.join(dest, rt.bin))
       if (rt.bin === 'node') chmodSync(path.join(dest, rt.bin), 0o755)
     }
-    chmodSync(path.join(root, 'CVForge.app', 'Contents', 'MacOS', 'CVForge'), 0o755)
+    chmodSync(path.join(root, 'Rumbo.app', 'Contents', 'MacOS', 'Rumbo'), 0o755)
 
     // Source ships in the maintainer's PERSONAL build only — buyers get the
     // compiled app. A scrubbed git archive (tracked files minus export-ignored
@@ -539,13 +539,13 @@ async function bootGate(): Promise<void> {
   let child: ReturnType<typeof spawn> | null = null
   let serverLog = ''
   try {
-    // No real CVForge.app is ever unpacked here: node deleting an app bundle
+    // No real Rumbo.app is ever unpacked here: node deleting an app bundle
     // it did not create trips macOS App Management ("node was prevented from
     // modifying apps"), and the random temp path made each build a new
     // client in Privacy & Security (2026-11-25). The server run needs no app;
     // the app's files are checked from the zip itself and, for the
     // personal-data scan, unpacked flat (no .app folder) below.
-    const appPrefix = `${name}/CVForge.app/`
+    const appPrefix = `${name}/Rumbo.app/`
     execFileSync('unzip', ['-q', path.resolve(zip), '-x', `${appPrefix}*`, '-d', tmp])
     const listing = execFileSync('zipinfo', [path.resolve(zip)], {
       encoding: 'utf8',
@@ -630,9 +630,9 @@ async function bootGate(): Promise<void> {
         `zip carries personal context: ${denied.hits.map((h) => `${h.file} ← "${h.term}"`).join(', ')}`,
       )
     }
-    const launcher = appFiles.find((f) => f.entry === `${appPrefix}Contents/MacOS/CVForge`)
+    const launcher = appFiles.find((f) => f.entry === `${appPrefix}Contents/MacOS/Rumbo`)
     if (!launcher?.mode.includes('x')) {
-      throw new Error('CVForge.app/Contents/MacOS/CVForge lost its executable bit (or is missing)')
+      throw new Error('Rumbo.app/Contents/MacOS/Rumbo lost its executable bit (or is missing)')
     }
     for (const f of [
       'programa/start.sh',
@@ -761,7 +761,7 @@ async function bootGate(): Promise<void> {
     if (!up) throw new Error('packaged server never answered on HTTP')
     // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request -- 127.0.0.1 loopback al servidor local del smoke-test; HTTPS no aplica a la propia máquina.
     const icon = await (await fetch(`http://127.0.0.1:${port}/icon.svg`)).text()
-    if (!icon.includes('CVForge')) throw new Error('icon route did not identify the app')
+    if (!icon.includes('Rumbo')) throw new Error('icon route did not identify the app')
     // The component gallery is a development tool; no build anyone runs may serve it.
     // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request -- 127.0.0.1 loopback al servidor local del smoke-test; HTTPS no aplica a la propia máquina.
     const gallery = await fetch(`http://127.0.0.1:${port}/muestrario`, {

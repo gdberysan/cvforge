@@ -114,7 +114,7 @@ export function DataCard() {
 }
 
 /**
- * Removes everything this browser holds for CVForge: the database, the key,
+ * Removes everything this browser holds for Rumbo: the database, the key,
  * shared screenshots not yet read, the cached pages, the language choice.
  * Two taps, the second one red and naming what goes; then a fresh first run.
  */

@@ -1,4 +1,3 @@
-import { BRAND } from '@/lib/brand'
 import { dictionary, type MessageKey } from './dictionary'
 import { DEFAULT_LOCALE, type Locale } from './locale'
 
@@ -15,12 +14,10 @@ export function translate(locale: Locale, key: MessageKey, params?: Params): str
   return fillMessage(table[key] ?? dictionary[DEFAULT_LOCALE][key] ?? key, params)
 }
 
-/** A dictionary string as shown: the build's product name, then the {params}. */
+/** A dictionary string as shown, with its {params} filled in. */
 export function fillMessage(found: string, params?: Params): string {
-  // The dictionary names the product CVForge; a build under another name says that one.
-  const raw = BRAND === 'CVForge' ? found : found.replaceAll('CVForge', BRAND)
-  if (!params) return raw
-  return raw.replace(/\{(\w+)\}/g, (whole, name: string) =>
+  if (!params) return found
+  return found.replace(/\{(\w+)\}/g, (whole, name: string) =>
     name in params ? String(params[name]) : whole,
   )
 }

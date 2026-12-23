@@ -15,7 +15,7 @@ export const viewport: Viewport = {
 /** The tab follows the UI language; only the name itself is invariant. */
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getTranslate()
-  return { title: 'CVForge', description: t('meta.description') }
+  return { title: 'Rumbo', description: t('meta.description') }
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,4 +1,4 @@
-/* CVForge service worker — three jobs only (spec §3): an offline page when
+/* Rumbo service worker — three jobs only (spec §3): an offline page when
  * the Mac is unreachable, push notifications, and caching the versioned
  * static files. Pages and /api/* are never cached: they always come fresh
  * from the Mac and nothing personal is left in the phone's cache. */

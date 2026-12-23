@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# CVForge — terminal start script.
+# Rumbo — terminal start script.
 #
 # In the packaged folder this file lives in programa/ next to servidor/ and
 # runs the prebuilt server with the system Node (the Linux path; macOS and
-# Windows users double-click CVForge instead). In a dev checkout there is
+# Windows users double-click Rumbo instead). In a dev checkout there is
 # no servidor/ and it installs, builds and starts from source.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -42,7 +42,7 @@ if [ -d servidor ]; then
   mkdir -p "$ROOT/datos"
   ( sleep 3; open "http://localhost:$PORT" 2>/dev/null || xdg-open "http://localhost:$PORT" 2>/dev/null || true ) &
   echo
-  echo "CVForge → http://localhost:$PORT   (Ctrl+C para detener / to stop)"
+  echo "Rumbo → http://localhost:$PORT   (Ctrl+C para detener / to stop)"
   echo
   cd servidor
   exec env HOSTNAME=127.0.0.1 PORT="$PORT" CVFORGE_DB_PATH="$ROOT/datos/cvforge.db" node server.js
@@ -63,6 +63,6 @@ fi
 mkdir -p data
 ( sleep 3; open "http://localhost:$PORT" 2>/dev/null || xdg-open "http://localhost:$PORT" 2>/dev/null || true ) &
 echo
-echo "CVForge → http://localhost:$PORT   (Ctrl+C para detener / to stop)"
+echo "Rumbo → http://localhost:$PORT   (Ctrl+C para detener / to stop)"
 echo
 npm start
