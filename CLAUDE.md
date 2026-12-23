@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# CVForge
+# Rumbo
 
 A local-first job-search assistant. It runs on the user's own machine with
 their own Anthropic key, and its central promise is that it **never invents

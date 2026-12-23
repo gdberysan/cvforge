@@ -100,7 +100,7 @@ function MetricField({
   return (
     <div className="metric-field">
       <div className="metric-input">
-        {/* You type the figure the way you would say it; what CVForge read
+        {/* You type the figure the way you would say it; what Rumbo read
             from it shows underneath, so a misread is caught before it ships. */}
         {/* Grows to fit: the figure is the one thing to check before it
             ships, so it is never cut off at the field's edge. One line of

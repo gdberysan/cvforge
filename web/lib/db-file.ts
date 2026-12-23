@@ -5,7 +5,7 @@
  *
  * Import is check-then-swap, the browser counterpart of lib/db/restore.ts:
  * the candidate is staged as its own file and must be an SQLite database,
- * pass integrity_check, carry CVForge's tables and come from this build or
+ * pass integrity_check, carry Rumbo's tables and come from this build or
  * an older one. Only then is the current database kept aside as
  * `pre-import` and replaced. Opening it again migrates an older one forward.
  * importDb rewrites a desktop file's WAL header, which the SAH-pool VFS

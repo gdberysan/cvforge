@@ -3,7 +3,7 @@
 import { type FormEvent, useState } from 'react'
 import { useT } from '@/components/i18n/LocaleProvider'
 /**
- * The password prompt, when the lock is on. Nothing else of CVForge renders
+ * The password prompt, when the lock is on. Nothing else of Rumbo renders
  * until the vault opens. Forgetting the password is answered honestly: there
  * is no recovery, and the way forward is to erase and import a copy.
  */

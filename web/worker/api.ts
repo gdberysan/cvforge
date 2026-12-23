@@ -84,7 +84,7 @@ export const api = {
   /** The page is being hidden: seal now rather than within the second. */
   flush: () => persist(),
   close: closeDatabase,
-  /** Everything this browser holds for CVForge, gone: data, key, settings. */
+  /** Everything this browser holds for Rumbo, gone: data, key, settings. */
   erase: async () => {
     await settingsSaved()
     forgetSettings()

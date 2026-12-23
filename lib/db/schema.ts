@@ -379,7 +379,7 @@ export const kitJobs = sqliteTable('kit_jobs', {
  * Follow-up emails drafted for a quiet application (spec 2026-10-16 agent
  * stage B §5). Only the newest per application is shown; older rows stay for
  * the count. `to` is '' when no real reply address is known. `usedAt` is set
- * when the user says he sent it — CVForge never sends mail itself.
+ * when the user says he sent it — Rumbo never sends mail itself.
  */
 export const followUpDrafts = sqliteTable(
   'follow_up_drafts',

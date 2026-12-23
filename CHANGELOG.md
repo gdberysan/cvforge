@@ -6,12 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **The downloadable app is called Rumbo too:** launchers, icon, guide and
+  screens. It was CVForge until now. Your data stays where it was, and a copy
+  from before the rename is still recognised while it runs.
+
 ### Added
 
 - **Rumbo:** the web edition's new name, at
   [rumbo.korven.dev](https://rumbo.korven.dev), with a compass-needle mark.
   A landing page at the root, written and signed by the author, with a live
-  example answer; the app lives at `/app/`. The desktop app keeps its name.
+  example answer; the app lives at `/app/`.
 - **The first run shows the answer before asking for anything:** three real
   analyses for a made-up person, then the key step, field first.
 - **The extension follows you on LinkedIn:** the side panel swaps to the job

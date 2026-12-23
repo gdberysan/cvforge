@@ -5,7 +5,7 @@
  * minutes. A phone that leaves the page — the screen sleeping, another app —
  * freezes it, and may discard it. While any job runs: the screen is kept
  * awake (Screen Wake Lock, re-taken when the page comes back), the shell
- * asks the person to keep CVForge open, and closing the tab asks first. Counted at the fetch bridge, where
+ * asks the person to keep Rumbo open, and closing the tab asks first. Counted at the fetch bridge, where
  * every streamed job passes.
  */
 let running = 0

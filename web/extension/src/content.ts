@@ -1,6 +1,6 @@
 /**
  * On a LinkedIn job page: one small button beside the posting, "Analizar en
- * CVForge". A click reads the posting already on screen (extract.ts) and
+ * Rumbo". A click reads the posting already on screen (extract.ts) and
  * asks the extension to open the side panel with it. Nothing is read until
  * that click; after it, and only while this tab's Rumbo panel stays open, the
  * job on screen is followed so the panel can show it. Nothing is fetched

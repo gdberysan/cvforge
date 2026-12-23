@@ -13,7 +13,7 @@ import {
 } from './store'
 
 /**
- * The only way anything in CVForge — or the satellite, through its seam —
+ * The only way anything in Rumbo — or the satellite, through its seam —
  * sends a push. Free of next/* and server-only imports by contract
  * (tests/push/boundary.test.ts). The payload is the whole of what leaves
  * the Mac: never CV text, evidence or profile data.

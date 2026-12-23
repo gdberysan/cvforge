@@ -105,7 +105,7 @@ export function DatabaseProvider({ children }: { children: React.ReactNode }) {
         if (role.kind === 'busy') {
           // Arriving from the phone's share sheet, or from the extension's
           // button with a posting, is an unambiguous "here": take the data
-          // over rather than ask (an older CVForge tab is usually still open).
+          // over rather than ask (an older Rumbo tab is usually still open).
           const params = new URLSearchParams(location.search)
           if (!steal && (params.has('shared') || params.has('text'))) {
             setState({ kind: 'opening' })

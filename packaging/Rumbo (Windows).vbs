@@ -1,5 +1,5 @@
-' CVForge launcher (Windows). Double-click starts the bundled server with no
-' console window and opens the browser; if CVForge is already running it just
+' Rumbo launcher (Windows). Double-click starts the bundled server with no
+' console window and opens the browser; if Rumbo is already running it just
 ' reopens the browser. Quitting lives in the app: the nav's "apagar".
 Option Explicit
 Dim fso, sh, env, http, root, port, url, running, i
@@ -9,7 +9,8 @@ root = fso.GetParentFolderName(WScript.ScriptFullName)
 port = "3000"
 url = "http://localhost:" & port
 
-' Already running? The icon route carries the app's name — a cheap identity
+' Already running? The icon route carries the app's name (CVForge in copies
+' from before the rename, which may still be running) — a cheap identity
 ' check so we never open the browser onto some other server on the port.
 running = False
 On Error Resume Next
@@ -18,7 +19,7 @@ http.Open "GET", url & "/icon.svg", False
 http.SetTimeouts 2000, 2000, 2000, 2000
 http.Send
 If Err.Number = 0 And http.Status = 200 Then
-  If InStr(http.ResponseText, "CVForge") > 0 Then running = True
+  If InStr(http.ResponseText, "Rumbo") > 0 Or InStr(http.ResponseText, "CVForge") > 0 Then running = True
 End If
 On Error GoTo 0
 

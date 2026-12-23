@@ -6,8 +6,8 @@
 import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 
-/** The dark --surface-base (styles/korven/colors.css), the icon's own background. */
-const BACKGROUND = '#0E131B'
+/** The mark's own dark ground (web/app/icon.svg). */
+const BACKGROUND = '#17171A'
 
 const svg = readFileSync('app/icon.svg', 'utf8')
 const browser = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch())

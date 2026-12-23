@@ -3,7 +3,7 @@ import path from 'node:path'
 import type { Database } from 'better-sqlite3'
 
 /**
- * A CVForge database stamps its own version: drizzle records every applied
+ * A Rumbo database stamps its own version: drizzle records every applied
  * migration with the journal's `when`. Code can migrate an OLDER database
  * forward, but a NEWER one is shaped by migrations this build has never
  * heard of — rows parse strictly, so the first unknown coverage shape takes
@@ -40,7 +40,7 @@ export class DatabaseTooNewError extends Error {
   readonly code = 'database-too-new'
   constructor() {
     super(
-      'This database was written by a newer version of CVForge. Open it with that version (or newer); this one would misread it.',
+      'This database was written by a newer version of Rumbo. Open it with that version (or newer); this one would misread it.',
     )
   }
 }

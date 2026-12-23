@@ -487,7 +487,7 @@ export function EvidenceEditor({
               {shown.length > 0 && <div className="rec-grid">{shown.map(record)}</div>}
 
               {/* What you can do with the job, once, at its foot: add a line,
-                  fix its facts, or let CVForge ask what the CV left out. */}
+                  fix its facts, or let Rumbo ask what the CV left out. */}
               <div className="role-foot">
                 <button
                   type="button"

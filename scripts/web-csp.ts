@@ -10,7 +10,7 @@
  *   page, and a header carrying every page's hashes would outgrow the host's
  *   limits.
  * - web/out/_headers (Cloudflare Pages) carries what a <meta> cannot: who
- *   may frame the site (itself and the CVForge extension), and the Worker's
+ *   may frame the site (itself and the Rumbo extension), and the Worker's
  *   own policy — the only place Anthropic is reachable and WebAssembly may
  *   compile (the database).
  *

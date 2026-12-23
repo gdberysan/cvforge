@@ -6,7 +6,7 @@ import { findDenied, scanTreeForDenied } from '@/lib/release/scrub'
 
 describe('findDenied', () => {
   const files = [
-    { path: 'README.md', content: 'CVForge runs on your machine.' },
+    { path: 'README.md', content: 'Rumbo runs on your machine.' },
     { path: 'tests/x.test.ts', content: "fullName: 'Juan Pérez Example'" },
   ]
 

@@ -56,7 +56,7 @@ describe('validateBackup', () => {
     })
   })
 
-  it('rejects a real SQLite file that is not a CVForge backup', () => {
+  it('rejects a real SQLite file that is not a Rumbo backup', () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'cvforge-'))
     const file = path.join(dir, 'other.db')
     const db = new Database(file)
@@ -135,7 +135,7 @@ describe('backup version', () => {
     }
   }
 
-  it('refuses a backup made by a newer CVForge — this build would misread its rows', async () => {
+  it('refuses a backup made by a newer Rumbo — this build would misread its rows', async () => {
     const future = newestKnownMigration() + 1
     expect(validateBackup(await stampedBackup(future))).toEqual({
       ok: false,

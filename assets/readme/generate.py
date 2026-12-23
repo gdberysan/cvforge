@@ -67,7 +67,7 @@ COPY = {
         "kicker": "JOB SEARCH, GROUNDED",
         "tag": "Tailored CVs and letters. Every claim cites what you did.",
         "chips": ["your own key", "no telemetry", "macOS · Windows · Linux"],
-        "label": "CVForge — a job-search assistant that runs on your machine and never invents anything about you",
+        "label": "Rumbo — a job-search assistant that runs on your machine and never invents anything about you",
         "doc": "CV · Growth Marketing Lead",
         "lines": [
             ("Cut paid acquisition cost 31% in two quarters", "ev_4", True),
@@ -81,7 +81,7 @@ COPY = {
         "kicker": "BÚSQUEDA DE EMPLEO, CON EVIDENCIA",
         "tag": "CVs y cartas a la medida. Cada frase cita lo que hiciste.",
         "chips": ["tu propia clave", "sin telemetría", "macOS · Windows · Linux"],
-        "label": "CVForge: un asistente de búsqueda de empleo que corre en tu computadora y nunca inventa nada sobre ti",
+        "label": "Rumbo: un asistente de búsqueda de empleo que corre en tu computadora y nunca inventa nada sobre ti",
         "doc": "CV · Líder de Growth Marketing",
         "lines": [
             ("Bajé 31% el costo de adquisición en dos trimestres", "ev_4", True),
@@ -212,9 +212,9 @@ def build(lang):
 
 DIAGRAM = {
     "en": {
-        "label": "How CVForge works: in your browser, the app on 127.0.0.1 turns your CV into evidence, triages postings against it, records the gaps you really have, composes the kit only from cited evidence and verifies it in code. Everything is stored in a local SQLite file. Outside traffic goes to Anthropic's API with your own key, plus an opt-in daily version check.",
+        "label": "How Rumbo works: in your browser, the app on 127.0.0.1 turns your CV into evidence, triages postings against it, records the gaps you really have, composes the kit only from cited evidence and verifies it in code. Everything is stored in a local SQLite file. Outside traffic goes to Anthropic's API with your own key, plus an opt-in daily version check.",
         "local": "YOUR MACHINE", "net": "INTERNET",
-        "browser": ("Your browser", "CVForge on localhost"),
+        "browser": ("Your browser", "Rumbo on localhost"),
         "app": ("cvforge", "listens on 127.0.0.1 only"),
         "db": ("SQLite", "evidence · applications · spend · key"),
         "api": ("Anthropic API", "the model · your own key"),
@@ -226,9 +226,9 @@ DIAGRAM = {
         "none": "no telemetry · no accounts",
     },
     "es": {
-        "label": "Cómo funciona CVForge: en tu navegador, la app en 127.0.0.1 convierte tu CV en evidencia, evalúa vacantes contra ella, registra los huecos que sí tienes, compone el kit solo con evidencia citada y lo verifica en código. Todo se guarda en un SQLite local. El tráfico hacia fuera va a la API de Anthropic con tu propia clave, más una comprobación diaria opcional de versión.",
+        "label": "Cómo funciona Rumbo: en tu navegador, la app en 127.0.0.1 convierte tu CV en evidencia, evalúa vacantes contra ella, registra los huecos que sí tienes, compone el kit solo con evidencia citada y lo verifica en código. Todo se guarda en un SQLite local. El tráfico hacia fuera va a la API de Anthropic con tu propia clave, más una comprobación diaria opcional de versión.",
         "local": "TU COMPUTADORA", "net": "INTERNET",
-        "browser": ("Tu navegador", "CVForge en localhost"),
+        "browser": ("Tu navegador", "Rumbo en localhost"),
         "app": ("cvforge", "escucha solo en 127.0.0.1"),
         "db": ("SQLite", "evidencia · postulaciones · gasto · clave"),
         "api": ("API de Anthropic", "el modelo · tu propia clave"),

@@ -1,6 +1,6 @@
 # Craft rules
 
-CVForge is free and made with care. These are the rules every screen is
+Rumbo is free and made with care. These are the rules every screen is
 checked against. They exist because "looks fine" hides a hundred small
 misalignments, and people feel them even when they can't name them.
 

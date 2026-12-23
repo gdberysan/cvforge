@@ -163,7 +163,7 @@ function trackData(
     view: buildThread({
       outcomes,
       mail: mail ? mail.thread(application.id) : [],
-      // CVForge's own record of follow-ups sent: shown with the agent on or off.
+      // Rumbo's own record of follow-ups sent: shown with the agent on or off.
       drafts: listUsedDrafts(db, application.id),
       account: status?.account ?? null,
       now,

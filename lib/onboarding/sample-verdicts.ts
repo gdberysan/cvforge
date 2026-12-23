@@ -1,5 +1,5 @@
 /**
- * Three answers, before anything is asked of you: what CVForge said, once,
+ * Three answers, before anything is asked of you: what Rumbo said, once,
  * about three postings for Lucas Lara — the fictional person of the demo
  * (demo/persona.ts). Copied from demo/seed.json, where the live analysis
  * built them; tests/onboarding/sample-verdicts.test.ts keeps the two equal.

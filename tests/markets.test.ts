@@ -27,7 +27,7 @@ const profileIn = (markets: string[]) => ({ preferences: { markets } }) as unkno
  * not exist in a fresh clone or a CI checkout.
  */
 const TRANSLATE_V1_2_58 =
-  'Target language: es-MX. Write natively in Mexican Spanish — Mexican vocabulary and register, NOT peninsular Spanish, and not English word order. VOICE: bullets in first person singular with the subject implied, in the preterite ("Gestioné…", "Implementé…", "Diseñé…", "Asesoré…"), exactly as CVForge composes Spanish CVs; never third person ("Gestionó", "Administró") and never the infinitive ("Gestionar"). The SUMMARY keeps the source\'s construction: a descriptive noun phrase stays one ("Especialista en … con experiencia en …"), a past action is preterite, and it never introduces a present-tense verb about past work ("Combino…", "Gestiono…") — the present reads as an ongoing claim about engagements that have ended.'
+  'Target language: es-MX. Write natively in Mexican Spanish — Mexican vocabulary and register, NOT peninsular Spanish, and not English word order. VOICE: bullets in first person singular with the subject implied, in the preterite ("Gestioné…", "Implementé…", "Diseñé…", "Asesoré…"), exactly as Rumbo composes Spanish CVs; never third person ("Gestionó", "Administró") and never the infinitive ("Gestionar"). The SUMMARY keeps the source\'s construction: a descriptive noun phrase stays one ("Especialista en … con experiencia en …"), a past action is preterite, and it never introduces a present-tense verb about past work ("Combino…", "Gestiono…") — the present reads as an ongoing claim about engagements that have ended.'
 
 describe('a Mexican user’s prompts do not change', () => {
   it('compose CV', () => {

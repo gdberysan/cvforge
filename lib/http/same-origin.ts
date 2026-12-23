@@ -1,5 +1,5 @@
 /**
- * Proof that a state-changing POST came from CVForge's own page.
+ * Proof that a state-changing POST came from Rumbo's own page.
  *
  * A cross-origin POST is a "simple request", so without this any web page
  * the user visits could shut the app down or replace their database. The

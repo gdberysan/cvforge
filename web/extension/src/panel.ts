@@ -1,5 +1,5 @@
 /**
- * The side panel is the CVForge site itself, framed: the same data as its
+ * The side panel is the Rumbo site itself, framed: the same data as its
  * tab (an extension page with host permission for the site is not storage-
  * partitioned — tested), the same screens.
  *

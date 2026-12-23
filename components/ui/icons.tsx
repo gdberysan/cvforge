@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react'
-import { BRAND } from '@/lib/brand'
 
 /**
- * CVForge's icons, drawn here rather than pulled from a library: one 24px
+ * Rumbo's icons, drawn here rather than pulled from a library: one 24px
  * grid, one 1.75 stroke, round joins, currentColor — so an icon always takes
  * the colour of the word beside it, in both themes. Decorative by default:
  * the word next to it is the name, so the icon is hidden from screen readers.
@@ -62,22 +61,17 @@ export const IconPerson = () => (
 )
 
 /**
- * The wordmark's mark. CVForge: a check, what it gives back. Rumbo: a compass
- * needle pointing up and forward, its leading half warm.
+ * The wordmark's mark: a compass needle pointing up and forward, its leading
+ * half warm.
  */
-export const IconMark = () =>
-  BRAND === 'Rumbo' ? (
-    <svg viewBox="0 0 24 24" width={22} height={22} className="icon brand-needle" aria-hidden>
-      <g transform="rotate(45 12 12)">
-        <path className="brand-needle-fore" d="M12 2.5 L14.6 12 L9.4 12 Z" />
-        <path className="brand-needle-back" d="M9.4 12 L14.6 12 L12 21.5 Z" />
-      </g>
-    </svg>
-  ) : (
-    <Icon size={16} className="icon brand-check">
-      <path d="M5 12l4 4L19 6" />
-    </Icon>
-  )
+export const IconMark = () => (
+  <svg viewBox="0 0 24 24" width={22} height={22} className="icon brand-needle" aria-hidden>
+    <g transform="rotate(45 12 12)">
+      <path className="brand-needle-fore" d="M12 2.5 L14.6 12 L9.4 12 Z" />
+      <path className="brand-needle-back" d="M9.4 12 L14.6 12 L12 21.5 Z" />
+    </g>
+  </svg>
+)
 
 /** Pipeline: applications moving through stages. */
 export const IconPipeline = () => (

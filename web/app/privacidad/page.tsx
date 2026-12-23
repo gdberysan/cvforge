@@ -80,7 +80,7 @@ export default function Page() {
 
 /**
  * Where your data goes, drawn before it is told: your browser holds it,
- * Anthropic gets only what a call needs, CVForge gets nothing. The same
+ * Anthropic gets only what a call needs, Rumbo gets nothing. The same
  * facts as the sections below (where, out, anthropic, none).
  */
 function DataFlow() {

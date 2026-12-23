@@ -347,7 +347,7 @@ function Rows({
                   )}
                 </span>
                 {/* How it ended and when, in two columns that line up down the
-                    list; a discarded one says what CVForge made of it. */}
+                    list; a discarded one says what Rumbo made of it. */}
                 {stateOf[a.id]?.settled ? (
                   <span className="settled-state">
                     <span className={`settled-word is-${stateOf[a.id]?.settled?.end}`}>
