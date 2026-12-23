@@ -16,7 +16,7 @@ import { isDemo } from '@/lib/demo/mode'
 import { doorOf } from '@/lib/http/doors'
 import { getTranslate } from '@/lib/i18n/server'
 import { listSubscriptions } from '@/lib/push/store'
-import { isPdfEngineAvailable } from '@/lib/render/pdf'
+import { pdfEngineForPage } from '@/lib/render/pdf'
 import { readSettings } from '@/lib/settings'
 import { formatDay } from '@/lib/ui/format-day'
 
@@ -38,7 +38,7 @@ export default async function SettingsPage() {
   // Self-hiding friction: the install offer exists only for the machine with
   // no Chrome, no Edge and no downloaded Chromium. (The demo serves
   // pre-rendered PDFs, so it never needs the offer.)
-  const pdfReady = isDemo() || (await isPdfEngineAvailable())
+  const pdfReady = isDemo() || (await pdfEngineForPage())
   const devices = isDemo() ? 0 : listSubscriptions(db).length
   const lastBackupFile = isDemo() ? null : latestAutoBackup(backupsDir())
   const lastBackup = lastBackupFile ? formatDay(lastBackupFile, locale) : null

@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+
 /**
  * Playwright is loaded lazily: importing this module must never require a
  * browser runtime to be present. The export routes import `buildFilename`
@@ -60,6 +62,52 @@ function resolvedEngine(): Promise<string | undefined | null> {
 
 export async function isPdfEngineAvailable(): Promise<boolean> {
   return (await resolvedEngine()) !== null
+}
+
+/** Where Chrome and Edge install themselves, per system. */
+export function installedBrowserPaths(platform: string, env: NodeJS.ProcessEnv): string[] {
+  if (platform === 'darwin') {
+    return [
+      '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+      '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    ]
+  }
+  if (platform === 'win32') {
+    return [env.LOCALAPPDATA, env.PROGRAMFILES, env['PROGRAMFILES(X86)']].flatMap((base) =>
+      base
+        ? [
+            `${base}\\Google\\Chrome\\Application\\chrome.exe`,
+            `${base}\\Microsoft\\Edge\\Application\\msedge.exe`,
+          ]
+        : [],
+    )
+  }
+  return ['/opt/google/chrome/chrome', '/opt/microsoft/msedge/msedge']
+}
+
+/** How long a page may wait to learn whether an engine exists. */
+const PAGE_WAIT_MS = 1500
+
+/**
+ * For a page that only decides whether to offer the install. The full probe
+ * launches a whole browser, which on a busy or just-started computer held
+ * Ajustes blank for over 20 s (seen on a clean Mac, 2026-12-23). An installed
+ * browser is answered from disk; otherwise the page waits a moment and, still
+ * unsure, offers nothing. The next visit has the answer.
+ * The platform is an argument: the bundler folds a comparison with
+ * process.platform to the machine that builds.
+ */
+export async function pdfEngineForPage(
+  platform: string = process.platform,
+  env: NodeJS.ProcessEnv = process.env,
+  exists: (file: string) => boolean = existsSync,
+): Promise<boolean> {
+  if (installedBrowserPaths(platform, env).some((file) => exists(file))) return true
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const unsure = new Promise<boolean>((resolve) => {
+    timer = setTimeout(() => resolve(true), PAGE_WAIT_MS)
+  })
+  return Promise.race([isPdfEngineAvailable(), unsure]).finally(() => clearTimeout(timer))
 }
 
 /** A fresh Chromium install becomes visible without restarting the server. */
