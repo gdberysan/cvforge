@@ -19,8 +19,9 @@ if [ ! -d "$ROOT/programa/servidor" ]; then
   exit 1
 fi
 
-case "$(uname -m)" in
-  arm64) NODE="$ROOT/programa/node/mac-arm64/node" ;;
+# uname answers x86_64 inside Rosetta; hw.optional.arm64 tells the real chip.
+case "$(sysctl -n hw.optional.arm64 2>/dev/null)" in
+  1) NODE="$ROOT/programa/node/mac-arm64/node" ;;
   *) NODE="$ROOT/programa/node/mac-x64/node" ;;
 esac
 

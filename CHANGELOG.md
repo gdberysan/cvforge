@@ -62,6 +62,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- **On Macs with an Apple chip, the app no longer opens in Intel mode.**
+  Everything ran through a translator, and the first PDF could take over a
+  minute.
+- **Settings opens at once.** It used to start a hidden browser first, which
+  could leave the page blank for many seconds on a slow computer.
 - Roles print their real employer and dates from your profile, never the
   model's copy of them.
 - A CV's top line is a headline you can back up, not the posting's title.
